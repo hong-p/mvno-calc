@@ -1,0 +1,51 @@
+name: 요금제 데이터 갱신 (update-plans)
+
+on:
+  schedule:
+    # UTC 02:00 / 08:00 / 14:00 = KST 11:00 / 17:00 / 23:00
+    - cron: '0 2,8,14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-plans
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 요금제 데이터 내려받기
+        run: node scripts/update-plans.mjs
+
+      - name: 바뀐 경우에만 커밋
+        id: commit
+        run: |
+          git add data/plans.json data/meta.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data: 요금제 데이터 갱신"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN 푸시로 Pages 빌드가 안 걸리는 경우를 대비해 직접 요청
+      - name: Pages 다시 배포
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
