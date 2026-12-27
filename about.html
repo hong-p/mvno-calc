@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사이트 소개·계산 규칙 | 알뜰폰 환승 판독기</title>
+  <meta name="description" content="알뜰폰 환승 판독기의 목적, 총액 계산 규칙(유심비·결합 할인 손실·테더링 한도·선택약정 25%), 평생요금제닷컴 공개 데이터(CC BY 4.0) 출처와 면책 안내.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="canonical" href="https://hong-p.github.io/mvno-calc/about.html">
+  <meta name="google-adsense-account" content="ca-pub-2251786384152348">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="알뜰폰 환승 판독기">
+  <meta property="og:title" content="사이트 소개·계산 규칙 | 알뜰폰 환승 판독기">
+  <meta property="og:description" content="알뜰폰 환승 판독기의 목적, 총액 계산 규칙, 데이터 출처(CC BY 4.0)와 면책 안내.">
+  <meta property="og:url" content="https://hong-p.github.io/mvno-calc/about.html">
+  <meta property="og:image" content="https://hong-p.github.io/mvno-calc/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google AdSense (비동기) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251786384152348" crossorigin="anonymous"></script>
+  <script src="config.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="알뜰폰 환승 판독기 홈">
+        <span class="brand-mark" aria-hidden="true">⇄</span>
+        <span class="brand-name">알뜰폰 환승 판독기</span>
+      </a>
+      <nav class="site-nav" aria-label="사이트 메뉴">
+        <a href="./">판독기</a>
+        <a href="about.html" aria-current="page">소개</a>
+        <a href="privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <article class="page">
+        <h1>사이트 소개·계산 규칙</h1>
+        <p class="lead">알뜰폰 환승 판독기는 지금 쓰는 요금제와 알뜰폰 요금제를 <strong>같은 기간의 총액</strong>으로 비교해 “갈아타는 게 유리한지”를 판독하는 무료 계산기입니다.</p>
+
+        <h2>왜 만들었나요</h2>
+        <p>알뜰폰 요금제는 월 요금만 보면 아주 싸 보이지만, 실제 부담은 여러 요소에 달려 있습니다. 기간 할인이 끝난 뒤 오르는 요금, 유심비, 통신 3사에서 받던 인터넷·가족 결합 할인의 손실, 그리고 차량 내비게이션·노트북이 쓰는 테더링(핫스팟) 한도까지 합치면 순위가 크게 바뀝니다. 이 계산기는 그 모든 값을 12·24·36개월 총액 하나로 합쳐 보여 주고, 더 싸 보이는데 조건 때문에 제외된 요금제가 있다면 그 이유까지 알려 줍니다.</p>
+
+        <h2>계산 규칙</h2>
+        <h3>1. 후보 요금제 총액</h3>
+        <ul>
+          <li><strong>요금제 비용</strong>: 평생(lifetime)·정가(flat)·종료일 없는 할인(nodate)·선착순 평생(limited) 요금제는 <code>월 요금 × 개월</code>. 기간할인(period) 요금제는 <code>할인 개월 × 할인 요금 + (개월 − 할인 개월) × 할인 후 요금</code>.</li>
+          <li><strong>유심비</strong>: 유심 무료 요금제는 0원, 유심비가 표기된 요금제는 그 금액(1회). 공개 데이터에 유심비가 없는 요금제는 유료 유심비 중앙값인 <strong>5,500원</strong>으로 가정하고 카드에 ‘유심비 미표기’ 칩으로 알립니다.</li>
+          <li><strong>잃는 인터넷·가족 결합 할인</strong>: 입력한 월 할인액 × 개월을 후보 쪽 비용에 더합니다. (갈아타면 받지 못하는 금액이므로 갈아타는 쪽의 비용입니다.)</li>
+          <li><code>총액 = 요금제 비용 + 유심비 + 결합 할인 손실 × 개월</code></li>
+        </ul>
+
+        <h3>2. 현재 요금제 총액</h3>
+        <ul>
+          <li>알뜰폰: <code>입력한 월 요금 × 개월</code></li>
+          <li>통신 3사: <code>입력한 월 요금 × 75% × 개월</code> — 선택약정 25% 할인을 자동으로 반영합니다. 입력하는 값은 선택약정 할인 전 요금(부가세 포함)입니다.</li>
+          <li>선택약정 할인은 비교 기간 내내 유지되는 것으로 가정합니다(24개월 약정 만료 후 재약정 가능).</li>
+        </ul>
+
+        <h3>3. 필터</h3>
+        <ul>
+          <li><strong>최소 월 데이터</strong>: <code>기본 데이터(dataGb) + 매일 데이터(dailyDataGb) × 30일</code>로 환산해 비교합니다. 소진 후 속도제어(QoS) 요금제는 기본 제공량만 데이터로 셉니다.</li>
+          <li><strong>소진 후 속도(QoS)</strong>: <code>qosKbps</code>가 선택한 값 이상인 요금제만 봅니다. 0은 소진 후 차단·과금입니다.</li>
+          <li><strong>통신망</strong>: SKT·KT·LG U+ 망(<code>mno</code>) 기준입니다.</li>
+          <li><strong>최소 테더링(핫스팟)</strong>: <code>tetheringGb</code>가 선택한 값 이상인 요금제만 봅니다. 테더링 한도가 표기되지 않은 요금제는 제외되며 ‘테더링 한도 미표기’로 안내합니다. <code>tetheringKind</code>가 ‘기본 제공량과 동일(base)’이면 기본 데이터와 같은 한도, ‘별도 한도(amount)’이면 별도로 적힌 한도입니다.</li>
+          <li><strong>요금 유형</strong>: ‘평생·정가만’은 기간할인(period)을 제외한 평생·정가·종료일 없는 할인·선착순 평생 요금제를 봅니다. ‘기간할인만’은 기간할인 요금제만 봅니다.</li>
+          <li><strong>추가 조건</strong>: 통화 무제한, 유심 무료(usimFree), 부가조건 없음(noCondition), 인터넷 결합 가능(bundleInternet).</li>
+        </ul>
+
+        <h3>4. 기간할인 vs 평생할인 비교기</h3>
+        <ul>
+          <li>A(기간할인) m개월 누적 부담 = <code>유심비 + min(m, 할인개월) × 할인요금 + max(0, m − 할인개월) × 할인 후 요금 + m × (월 결합할인 차이 − 월 페이백)</code></li>
+          <li>B(평생할인) m개월 누적 부담 = <code>유심비 + m × (월요금 + 월 결합할인 차이 − 월 페이백)</code></li>
+          <li><strong>손익분기 개월</strong> = B의 누적 부담이 처음으로 A보다 낮아지는 달(1~120개월 범위에서 탐색). 없으면 “120개월 내내 기간할인이 유리”로 표시합니다.</li>
+          <li>월 페이백·기프트카드는 매월 같은 금액을 받는 것으로 단순 계산합니다.</li>
+        </ul>
+
+        <h2>데이터 출처와 라이선스</h2>
+        <p>요금 데이터는 <a href="https://pyungyo.com/open/" target="_blank" rel="noopener noreferrer">평생요금제닷컴(pyungyo.com) 공개 데이터</a>를 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 라이선스에 따라 이용합니다. 출처 표기: <strong>평생요금제닷컴(pyungyo.com) 집계, 확인 시각 기준</strong>.</p>
+        <ul>
+          <li>평생요금제닷컴은 통신사 공식 홈페이지를 하루 5번(10:30·13:30·16:30·19:30·22:30 KST) 확인해 이 데이터를 갱신합니다.</li>
+          <li>이 사이트는 GitHub Actions로 하루 3번(11:00·17:00·23:00 KST) <code>data/plans.json</code>을 자동으로 내려받아 갱신합니다. 원문 근거(<code>evidence</code>)는 용량을 줄이기 위해 제외하며, 각 요금제의 통신사 공식 페이지(<code>sourceUrl</code>)와 평생요금제닷컴 근거 페이지(<code>pageUrl</code>), 확인 시각(<code>checkedAt</code>)은 그대로 둡니다.</li>
+          <li>통신사 이름과 요금제 이름은 각 통신사의 상표이며, 이 사이트는 통신사·평생요금제닷컴과 제휴·대리 관계가 없고 가입을 중개하지 않습니다.</li>
+        </ul>
+
+        <h2>면책</h2>
+        <p>요금·데이터·조건은 통신사 사정으로 언제든 바뀔 수 있고, 공개 데이터에 없는 값(유심비 등)은 가정값으로 계산합니다. 이 계산기의 결과는 참고용이며, 가입 전 반드시 통신사 공식 가입 화면에서 최종 금액과 조건을 확인하세요. 계산 결과로 인한 결정과 손해에 대해 이 사이트는 책임을 지지 않습니다.</p>
+
+        <h2>광고</h2>
+        <p>이 사이트는 Google AdSense 광고를 게재할 수 있으며, 사이트 운영자가 검증한 제휴(CPA) 링크를 ‘광고’ 표시와 함께 게재할 수 있습니다. 광고와 요금제 정렬 순서는 무관합니다.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>알뜰폰 환승 판독기</strong>
+        <p>통신비를 아끼는 가장 확실한 방법은 ‘총액’으로 비교하는 것입니다.</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="./">판독기</a>
+        <a href="about.html">사이트 소개·계산 규칙</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="https://pyungyo.com/open/" target="_blank" rel="noopener noreferrer">원본 데이터(평생요금제닷컴)</a>
+      </nav>
+      <p class="footer-attrib">평생요금제닷컴(pyungyo.com) 집계 · 2026년 12월 27일 20:19 기준 · 가입 전 통신사 공식 화면에서 최종 금액과 조건을 확인하세요</p>
+      <p class="footer-note">이 사이트는 통신사·평생요금제닷컴과 제휴·대리 관계가 없으며, 가입을 중개하지 않습니다. 데이터 라이선스: CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

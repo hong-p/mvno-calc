@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>알뜰폰 환승 판독기 — 24개월 총액·테더링 한도로 갈아탈지 계산</title>
+  <meta name="description" content="지금 내 요금제와 알뜰폰 요금제 3,847개를 12·24·36개월 총액으로 비교합니다. 유심비, 할인 종료 후 요금, 잃는 인터넷 결합 할인, 테더링(핫스팟) 한도까지 반영. 통신 3사 선택약정 25% 자동 반영, 기간할인 vs 평생할인 손익분기점 계산기.">
+  <meta name="keywords" content="알뜰폰, 알뜰폰 요금제 비교, 알뜰폰 갈아타기, 알뜰폰 계산기, 테더링 한도, 핫스팟, 평생요금제, 기간할인, 손익분기점, 통신비 절약">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="canonical" href="https://hong-p.github.io/mvno-calc/">
+  <meta name="google-adsense-account" content="ca-pub-2251786384152348">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="알뜰폰 환승 판독기">
+  <meta property="og:title" content="알뜰폰 환승 판독기 — 갈아탈지 24개월 총액으로 계산">
+  <meta property="og:description" content="유심비·할인 종료 후 요금·결합 할인 손실·테더링 한도까지 넣어 현재 요금제와 알뜰폰 3,847개를 총액으로 비교합니다.">
+  <meta property="og:url" content="https://hong-p.github.io/mvno-calc/">
+  <meta property="og:image" content="https://hong-p.github.io/mvno-calc/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="알뜰폰 환승 판독기 — 갈아탈지 24개월 총액으로 계산">
+  <meta name="twitter:description" content="테더링 한도·할인 종료 후 요금·유심비·결합 할인 손실까지 반영한 알뜰폰 환승 총액 계산기.">
+  <meta name="twitter:image" content="https://hong-p.github.io/mvno-calc/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google AdSense (비동기, 렌더링을 막지 않음) — 게시자 ID는 config.js 의 adsenseClient 와 같아야 합니다 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251786384152348" crossorigin="anonymous"></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+
+  <!-- 구조화 데이터: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "알뜰폰 환승 판독기",
+    "url": "https://hong-p.github.io/mvno-calc/",
+    "description": "현재 요금제와 알뜰폰 요금제 3,847개를 12·24·36개월 총액으로 비교하는 무료 계산기. 유심비, 할인 종료 후 요금, 인터넷 결합 할인 손실, 테더링(핫스팟) 한도, 통신 3사 선택약정 25%를 반영하고 기간할인과 평생할인의 손익분기점을 계산합니다.",
+    "applicationCategory": "FinanceApplication",
+    "applicationSubCategory": "통신비 계산기",
+    "operatingSystem": "웹 브라우저 (HTML5 + JavaScript)",
+    "browserRequirements": "최신 브라우저 (Chrome, Edge, Safari, Firefox, 모바일 브라우저)",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "현재 요금제 대비 알뜰폰 12·24·36개월 총액 비교",
+      "테더링(핫스팟) 한도 필터와 경고 표시",
+      "통신 3사 선택약정 25% 자동 반영",
+      "유심비와 인터넷·가족 결합 할인 손실 합산",
+      "기간할인 vs 평생할인 손익분기점 계산"
+    ],
+    "publisher": { "@type": "Organization", "name": "알뜰폰 환승 판독기", "url": "https://hong-p.github.io/mvno-calc/" }
+  }
+  </script>
+
+  <!-- 구조화 데이터: FAQPage (아래 화면의 자주 묻는 질문 6개와 같은 내용) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "지금 요금제에서 알뜰폰으로 갈아타는 게 유리한지 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "12·24·36개월 중 선택한 기간의 총액으로 비교합니다. 후보 요금제는 요금제 비용(기간할인이면 할인 개월은 할인 요금, 이후는 할인 후 요금) + 유심비 1회 + 갈아타서 잃는 인터넷·가족 결합 할인(월 입력값 × 개월)을 더하고, 현재 요금제는 월 부담 × 개월로 계산해 차이를 보여 줍니다. 통신 3사 요금제는 선택약정 25% 할인을 자동으로 적용합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "테더링(핫스팟) 한도가 왜 중요한가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "차량 내비게이션·노트북·태블릿이 휴대폰 핫스팟을 쓰는 경우, 기본 데이터가 아무리 커도 테더링 한도까지만 고속으로 쓸 수 있습니다. 2026년 12월 27일 기준 이지모바일 이지 오래쓰는 무제한 125GB+5M은 월 22,400원으로 싸지만 테더링 한도가 5GB뿐이고, 쉐이크모바일 쉐이크 LTE 100GB+_밀리의서재는 월 25,900원 평생 요금에 테더링 100GB를 제공합니다. 최소 테더링 필터를 정하면, 싸지만 테더링이 부족한 요금제를 제외한 이유까지 보여 줍니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "기간할인 요금제는 몇 개월째부터 평생할인보다 비싸지나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "두 요금제의 누적 부담이 역전되는 달이 손익분기점입니다. 예를 들어 기간할인이 7개월 월 100원 → 이후 월 39,600원이고 평생할인이 평생 월 15,900원이면, 24개월 총액은 673,900원 대 381,600원으로 평생할인이 유리하고, 누적 합계는 12개월째부터 평생할인이 더 낮아집니다. 탭 2의 기간할인 vs 평생할인 직접 비교기에서 내 조건으로 계산할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "24개월 총액에 유심비와 인터넷 결합 할인 손실도 들어가나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 유심비는 1회 비용으로 넣습니다. 유심 무료 요금제는 0원이고, 2026년 12월 27일 기준 공개 데이터에 유심비가 없는 535개 요금제는 유료 유심비 중앙값인 5,500원으로 가정합니다. 통신 3사 인터넷·가족 결합 할인을 받다가 알뜰폰으로 옮겨 잃게 되는 월 할인액을 입력하면, 그 금액 × 개월을 후보 쪽 비용에 더해 비교합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "100GB+5Mbps처럼 적힌 요금제는 데이터 무제한인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "기본 데이터 100GB를 다 쓰면 속도가 5Mbps로 줄어드는 대신 계속 쓸 수 있다는 뜻입니다. 5Mbps로는 720p 동영상 정도를 볼 수 있지만, 테더링(핫스팟)에는 별도 한도가 붙는 경우가 많으므로 핫스팟을 쓴다면 테더링 한도를 꼭 확인하세요. 소진 후 속도가 0이면 차단되거나 추가 요금이 붙습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "이 사이트의 요금 데이터는 어디서 오며 얼마나 자주 바뀌나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "평생요금제닷컴(pyungyo.com)이 통신사 공식 홈페이지를 하루 5번(10:30·13:30·16:30·19:30·22:30 KST) 확인해 공개한 데이터를 CC BY 4.0 라이선스로 이용합니다. 이 사이트는 GitHub Actions로 하루 3번(11:00·17:00·23:00 KST) data/plans.json을 자동 갱신하며, 가입 전에는 반드시 통신사 공식 가입 화면에서 최종 금액과 조건을 확인하세요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="알뜰폰 환승 판독기 홈">
+        <span class="brand-mark" aria-hidden="true">⇄</span>
+        <span class="brand-name">알뜰폰 환승 판독기</span>
+      </a>
+      <nav class="site-nav" aria-label="사이트 메뉴">
+        <a href="./" aria-current="page">판독기</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>알뜰폰, 갈아탈까? <span class="h1-accent">총액으로 판독</span></h1>
+        <p class="hero-sub">현재 요금제와 알뜰폰 요금제 <span data-plan-count>3,847개</span>를 12·24·36개월 총액으로 비교합니다. 유심비, 할인 종료 후 요금, 잃는 인터넷 결합 할인, 그리고 <strong>테더링(핫스팟) 한도</strong>까지 반영해요.</p>
+        <div class="status-row">
+          <span id="data-status" class="data-status" hidden></span>
+          <span class="attrib-mini" data-attribution>평생요금제닷컴(pyungyo.com) 집계 · 2026년 12월 27일 20:19 기준 · 가입 전 통신사 공식 화면에서 최종 금액과 조건을 확인하세요</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" data-ad-position="top" hidden></div>
+
+      <div class="tabs" role="tablist" aria-label="계산기 선택">
+        <button type="button" role="tab" id="tab-btn-calc" data-tab="calc" aria-selected="true" aria-controls="tab-calc" class="tab is-active">내 요금제 환승 판독기</button>
+        <button type="button" role="tab" id="tab-btn-compare" data-tab="compare" aria-selected="false" aria-controls="tab-compare" class="tab" tabindex="-1">기간할인 vs 평생할인</button>
+      </div>
+
+      <!-- ══════════ 탭 1: 내 요금제 환승 판독기 ══════════ -->
+      <section id="tab-calc" role="tabpanel" data-panel="calc" aria-labelledby="tab-btn-calc">
+        <form id="calc-form" autocomplete="off" novalidate>
+          <div class="calc-grid">
+            <div class="controls">
+              <section class="panel" aria-labelledby="h-current">
+                <h2 id="h-current" class="panel-title">1. 지금 쓰는 요금제</h2>
+                <div class="presets" role="group" aria-label="현재 요금제 예시">
+                  <button type="button" class="preset" data-preset="uplus">U+유모바일 100GB <span>38,200원</span></button>
+                  <button type="button" class="preset" data-preset="major">통신3사 69,000원 <span>선택약정 25%</span></button>
+                  <button type="button" class="preset" data-preset="value15">15GB 실속형 <span>19,900원</span></button>
+                </div>
+                <p id="preset-note" class="preset-note" hidden></p>
+
+                <div class="field">
+                  <label for="currentFee" id="fee-label">현재 월 요금 (부가세 포함)</label>
+                  <div class="input-suffix">
+                    <input id="currentFee" name="currentFee" type="number" inputmode="numeric" min="0" step="100" value="38200" aria-describedby="current-hint">
+                    <span>원</span>
+                  </div>
+                </div>
+
+                <fieldset class="field">
+                  <legend>현재 요금제 유형</legend>
+                  <div class="seg" role="radiogroup" aria-label="현재 요금제 유형">
+                    <label class="seg-option is-active"><input type="radio" name="currentType" value="mvno" checked><span>알뜰폰</span></label>
+                    <label class="seg-option"><input type="radio" name="currentType" value="major"><span>통신3사 <small>선택약정 25% 자동 반영</small></span></label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="bundleDiscount">잃는 인터넷·가족 결합 할인 (월)</label>
+                  <div class="input-suffix">
+                    <input id="bundleDiscount" name="bundleDiscount" type="number" inputmode="numeric" min="0" step="1000" value="0">
+                    <span>원</span>
+                  </div>
+                  <p class="hint">통신3사 인터넷 결합 등 갈아타면 못 받게 되는 월 할인액. 없으면 0원.</p>
+                </div>
+
+                <fieldset class="field">
+                  <legend>비교 기간</legend>
+                  <div class="seg seg-3" role="radiogroup" aria-label="비교 기간">
+                    <label class="seg-option"><input type="radio" name="horizon" value="12"><span>12개월</span></label>
+                    <label class="seg-option is-active"><input type="radio" name="horizon" value="24" checked><span>24개월</span></label>
+                    <label class="seg-option"><input type="radio" name="horizon" value="36"><span>36개월</span></label>
+                  </div>
+                </fieldset>
+                <p id="current-hint" class="current-hint" aria-live="polite"></p>
+              </section>
+
+              <section class="panel" aria-labelledby="h-filter">
+                <h2 id="h-filter" class="panel-title">2. 찾는 조건</h2>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="minData">최소 월 데이터</label>
+                    <select id="minData" name="minData">
+                      <option value="0">무관</option>
+                      <option value="1">1GB 이상</option>
+                      <option value="5">5GB 이상</option>
+                      <option value="10">10GB 이상</option>
+                      <option value="15">15GB 이상</option>
+                      <option value="30">30GB 이상</option>
+                      <option value="50">50GB 이상</option>
+                      <option value="70">70GB 이상</option>
+                      <option value="100" selected>100GB 이상</option>
+                      <option value="150">150GB 이상</option>
+                      <option value="200">200GB 이상</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="minQos">소진 후 속도(QoS)</label>
+                    <select id="minQos" name="minQos">
+                      <option value="0">무관</option>
+                      <option value="400">400kbps 이상</option>
+                      <option value="1000">1Mbps 이상</option>
+                      <option value="3000">3Mbps 이상</option>
+                      <option value="5000" selected>5Mbps 이상</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="hint">‘매일 NGB’ 데이터는 30일로 환산해 합산합니다(예: 매일 2GB → 월 60GB). 소진 후 속도제어(QoS) 요금제는 기본 제공량만 데이터로 셉니다.</p>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="network">통신망</label>
+                    <select id="network" name="network">
+                      <option value="all">전체</option>
+                      <option value="SKT">SKT망</option>
+                      <option value="KT">KT망</option>
+                      <option value="LGU">LG U+망</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="minTethering">최소 테더링(핫스팟)</label>
+                    <select id="minTethering" name="minTethering">
+                      <option value="0">무관</option>
+                      <option value="5">5GB 이상</option>
+                      <option value="10">10GB 이상</option>
+                      <option value="20">20GB 이상</option>
+                      <option value="50">50GB 이상</option>
+                      <option value="100">100GB 이상</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="rateType">요금 유형</label>
+                    <select id="rateType" name="rateType">
+                      <option value="all">전체(기간할인 포함)</option>
+                      <option value="stable">평생·정가만</option>
+                      <option value="period">기간할인만</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="sort">정렬</label>
+                    <select id="sort" name="sort">
+                      <option value="total">총액 낮은 순</option>
+                      <option value="fee">월 기본료 낮은 순</option>
+                      <option value="save">절약액 큰 순</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="hint">‘평생·정가만’은 할인 기간이 정해진 N개월 특가(기간할인)를 빼고 평생·정가·종료일 없는 할인·선착순 평생 요금제만 봅니다.</p>
+
+                <fieldset class="field">
+                  <legend>추가 조건</legend>
+                  <div class="toggles">
+                    <label class="toggle"><input type="checkbox" id="tgVoice" name="voiceUnlimited"><span>통화 무제한만</span></label>
+                    <label class="toggle"><input type="checkbox" id="tgUsim" name="usimFreeOnly"><span>유심 무료만</span></label>
+                    <label class="toggle"><input type="checkbox" id="tgCondition" name="noConditionOnly"><span>부가조건 없음만</span></label>
+                    <label class="toggle"><input type="checkbox" id="tgBundle" name="bundleInternetOnly"><span>인터넷 결합 가능만</span></label>
+                  </div>
+                </fieldset>
+                <button type="button" id="btn-reset" class="btn btn-soft">조건 초기화</button>
+              </section>
+            </div>
+
+            <div class="results-col">
+              <div id="data-error" class="data-error" hidden role="alert"></div>
+              <div id="verdict" class="verdict-wrap" aria-live="polite"></div>
+              <div id="exclusions" class="exclusions" hidden></div>
+
+              <div class="results-head">
+                <h2 class="results-title">후보 요금제</h2>
+                <span id="result-count" class="result-count"></span>
+              </div>
+              <noscript><p class="data-error">이 계산기는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+              <ol id="results" class="cards"></ol>
+              <button type="button" id="btn-more" class="btn btn-more" hidden>더 보기</button>
+              <div class="ad-slot" data-ad-position="inline" hidden></div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ══════════ 탭 2: 기간할인 vs 평생할인 직접 비교기 ══════════ -->
+      <section id="tab-compare" role="tabpanel" data-panel="compare" aria-labelledby="tab-btn-compare" hidden>
+        <div id="compare-app">
+          <div class="panel-head">
+            <h2>기간할인 vs 평생할인 직접 비교기</h2>
+            <p>‘N개월만 싼’ 기간할인 요금제와 평생 요금제 중 어느 쪽이 몇 개월째부터 유리한지 누적 부담으로 계산합니다.</p>
+          </div>
+          <form id="compare-form" autocomplete="off" novalidate>
+            <div class="cmp-grid">
+              <fieldset class="panel cmp-plan cmp-a">
+                <legend>플랜 A · 기간할인 특가</legend>
+                <p class="hint">예: 7개월 월 100원 → 이후 39,600원</p>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cA_months">할인 개월</label>
+                    <div class="input-suffix"><input id="cA_months" type="number" inputmode="numeric" min="1" max="120" step="1" value="7"><span>개월</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="cA_fee">할인 중 월요금</label>
+                    <div class="input-suffix"><input id="cA_fee" type="number" inputmode="numeric" min="0" step="100" value="100"><span>원</span></div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cA_after">할인 후 월요금</label>
+                    <div class="input-suffix"><input id="cA_after" type="number" inputmode="numeric" min="0" step="100" value="39600"><span>원</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="cA_usim">유심비 (1회)</label>
+                    <div class="input-suffix"><input id="cA_usim" type="number" inputmode="numeric" min="0" step="100" value="0"><span>원</span></div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cA_payback">월 페이백·기프트카드</label>
+                    <div class="input-suffix"><input id="cA_payback" type="number" inputmode="numeric" min="0" step="1000" value="0"><span>원/월</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="cA_bundle">월 결합할인 차이</label>
+                    <div class="input-suffix"><input id="cA_bundle" type="number" inputmode="numeric" min="0" step="1000" value="0"><span>원/월</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="panel cmp-plan cmp-b">
+                <legend>플랜 B · 평생할인</legend>
+                <p class="hint">예: 평생 월 15,900원</p>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cB_fee">평생 월요금</label>
+                    <div class="input-suffix"><input id="cB_fee" type="number" inputmode="numeric" min="0" step="100" value="15900"><span>원</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="cB_usim">유심비 (1회)</label>
+                    <div class="input-suffix"><input id="cB_usim" type="number" inputmode="numeric" min="0" step="100" value="0"><span>원</span></div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cB_payback">월 페이백·기프트카드</label>
+                    <div class="input-suffix"><input id="cB_payback" type="number" inputmode="numeric" min="0" step="1000" value="0"><span>원/월</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="cB_bundle">월 결합할인 차이</label>
+                    <div class="input-suffix"><input id="cB_bundle" type="number" inputmode="numeric" min="0" step="1000" value="0"><span>원/월</span></div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <button type="button" id="btn-cmp-reset" class="btn btn-soft">예시값으로 되돌리기</button>
+          </form>
+
+          <section class="cmp-result" aria-live="polite">
+            <p id="cmp-breakeven" class="cmp-be"></p>
+            <p id="cmp-breakeven-sub" class="cmp-be-sub"></p>
+            <div id="cmp-avg" class="cmp-avg"></div>
+            <div class="table-wrap">
+              <table class="cmp-table">
+                <caption>기간별 누적 총액 (유심비·월 페이백·결합할인 차이 포함)</caption>
+                <thead>
+                  <tr><th scope="col">기간</th><th scope="col">기간할인 A</th><th scope="col">평생할인 B</th><th scope="col">유리한 쪽</th></tr>
+                </thead>
+                <tbody id="cmp-tbody"></tbody>
+              </table>
+            </div>
+            <div class="cmp-charts">
+              <div id="cmp-bars" class="cmp-bars" aria-label="기간별 총액 막대 비교"></div>
+              <div id="cmp-chart" class="cmp-chart"></div>
+            </div>
+            <p class="hint">페이백·기프트카드는 매월 같은 금액을 받는 것으로 단순 계산합니다. 결합할인 차이는 해당 플랜에만 붙는 월 추가 비용(또는 손실)입니다.</p>
+          </section>
+        </div>
+        <div class="ad-slot" data-ad-position="bottom" hidden></div>
+      </section>
+
+      <!-- 제휴(CPA) 배너 자리 — config.js 의 cpaBanner.enabled 를 true 로 바꾸면 나타납니다 -->
+      <div id="cpa-banner" class="cpa-banner" hidden></div>
+
+      <!-- ══════════ 검색엔진용 정적 안내(항상 HTML에 존재) ══════════ -->
+      <section class="seo" aria-labelledby="h-guide">
+        <h2 id="h-guide">계산 방식과 2026년 12월 27일 기준 비교 스냅샷</h2>
+        <p>알뜰폰 환승 판독기는 지금 쓰는 요금제와 알뜰폰 요금제 3,847개(통신사 44곳)를 같은 기간의 <strong>총액</strong>으로 비교하는 무료 계산기입니다. 월 요금만 낮은 요금제가 아니라, 할인 종료 후 요금·유심비·잃는 인터넷 결합 할인·테더링(핫스팟) 한도까지 함께 보여 주기 때문에 “싸 보였는데 6개월 뒤에는 더 비싼” 함정을 피할 수 있습니다.</p>
+
+        <h3>이렇게 계산합니다</h3>
+        <ul class="formula-list">
+          <li><strong>후보 총액</strong> = 요금제 비용 + 유심비 1회 + 잃는 인터넷·가족 결합 할인 × 개월. 기간할인 요금제는 <em>할인 개월 × 할인 요금 + 남은 개월 × 할인 후 요금</em>으로 계산합니다.</li>
+          <li><strong>현재 총액</strong> = 현재 월 부담 × 개월. 현재 요금제 유형을 ‘통신3사’로 고르면 입력한 월 요금에 <em>선택약정 25%</em>를 자동으로 적용합니다(예: 69,000원 → 월 51,750원).</li>
+          <li><strong>데이터 월 환산</strong> = 기본 데이터 + 매일 데이터 × 30일 (예: 11GB + 매일 2GB = 월 71GB). 소진 후 속도제어(QoS) 요금제는 기본 제공량만 데이터로 셉니다.</li>
+          <li><strong>유심비</strong> = 유심 무료는 0원, 표기된 요금제는 그 금액. 공개 데이터에 유심비가 없는 535개 요금제는 유료 유심비 중앙값인 <em>5,500원</em>으로 가정합니다.</li>
+          <li><strong>테더링(핫스팟)</strong> = 기본 데이터와 별도 한도가 적힌 요금제는 그 한도(GB), ‘기본 제공량과 동일’로 적힌 요금제는 기본 데이터만큼, 한도가 적히지 않은 요금제는 ‘미표기’로 다룹니다. 최소 테더링 필터를 켜면 한도가 모자라거나 미표기인 요금제는 후보에서 빠지고, 몇 개가 왜 빠졌는지 보여 줍니다.</li>
+        </ul>
+
+        <h3>2026년 12월 27일 20:19(KST) 기준 — 데이터 100GB 이상 · 소진 후 5Mbps 이상 · 24개월 총액 상위 5</h3>
+        <p class="table-note">현재 U+유모바일 100GB 요금제(월 38,200원 → 24개월 916,800원)와 비교할 때의 예시입니다. 총액에는 유심비와 유형별 할인 반영이 들어 있습니다.</p>
+        <div class="table-wrap">
+          <table class="snap-table">
+            <caption>데이터 100GB+ · 소진 후 5Mbps+ · 24개월 총액(유심비 포함) 상위 5개</caption>
+            <thead>
+              <tr><th scope="col">순위</th><th scope="col">통신사 · 요금제</th><th scope="col">유형</th><th scope="col">월 요금</th><th scope="col">테더링</th><th scope="col">24개월 총액</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><a href="https://www.egmobile.co.kr/charge/view/SSswVXpoK08raHk3NVBVakxQTG5QZz09" target="_blank" rel="noopener noreferrer">이지모바일 [5G]이지 오래쓰는 무제한 125GB+5M</a></td>
+                <td>기간할인 24개월</td><td class="num">22,400원</td><td class="warn">5GB 제한</td><td class="num">537,600원</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><a href="https://amobile.co.kr/plan/81623" target="_blank" rel="noopener noreferrer">A모바일 A 5G 스페셜 150GB+ (24개월)</a></td>
+                <td>기간할인 24개월</td><td class="num">23,000원</td><td>10GB</td><td class="num">552,000원</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><a href="https://amobile.co.kr/plan/81646" target="_blank" rel="noopener noreferrer">A모바일 A 5G 스페셜 180GB+ (24개월)</a></td>
+                <td>기간할인 24개월</td><td class="num">24,500원</td><td>20GB</td><td class="num">588,000원</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><a href="https://bizinm.co.kr/view/plan/phone_plan_detail.aspx?GDCD=100011" target="_blank" rel="noopener noreferrer">비즈인모바일 [평생]비즈인_100GB+5Mbps(밀리의서재)</a></td>
+                <td>평생</td><td class="num">25,000원</td><td class="warn">미표기</td><td class="num">606,600원</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><a href="https://www.kgmobile.co.kr/plan/81" target="_blank" rel="noopener noreferrer">KG모바일 [일반] 유심 5G 150GB+_24개월</a></td>
+                <td>기간할인 24개월</td><td class="num">25,400원</td><td>20GB</td><td class="num">609,600원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>테더링(핫스팟)을 10GB 이상으로 좁히면 1위 이지모바일 요금제(테더링 5GB)는 빠지고, 1위는 <strong>A모바일 A 5G 스페셜 150GB+ (24개월)</strong>(월 23,000원, 테더링 10GB, 24개월 552,000원)가 됩니다. 평생 요금제 중에서는 <strong>쉐이크모바일 쉐이크 LTE 100GB+_밀리의서재</strong>(월 25,900원, 소진 후 5Mbps, 테더링 100GB, 24개월 621,600원 + 유심비 5,500원 가정 = 627,100원)가 가장 쌉니다. 같은 조건에서 테더링 한도가 100GB미만으로 적힌 요금제는 409개, 테더링 한도가 아예 적히지 않은 요금제는 252개입니다.</p>
+        <p class="source-line">요금 데이터: <a href="https://pyungyo.com/open/" target="_blank" rel="noopener noreferrer">평생요금제닷컴(pyungyo.com) 공개 데이터</a>(CC BY 4.0) — 평생요금제닷컴(pyungyo.com) 집계, 2026년 12월 27일 20:19 기준. 전체 3,847개(평생 1,036 · 정가 296 · 기간할인 2,214 · 종료일 없는 할인 291 · 선착순 10), 통신사 44곳. 이 사이트는 통신사와 제휴·대리 관계가 없으며 가입을 중개하지 않습니다.</p>
+
+        <h2>알뜰폰 갈아탈 때 놓치기 쉬운 함정 5가지</h2>
+        <ol class="pitfalls">
+          <li>
+            <h3>테더링(핫스팟) 한도</h3>
+            <p>기본 데이터가 125GB여도 테더링(핫스팟)이 5GB뿐인 요금제가 있습니다(예: 2026-12-27 기준 이지모바일 [5G]이지 오래쓰는 무제한 125GB+5M, 월 22,400원, 테더링 5GB). 차량 내비게이션·노트북·태블릿을 휴대폰 핫스팟에 연결한다면 테더링 한도가 10GB·20GB·50GB 이상인지 먼저 확인하세요. 필터에서 ‘최소 테더링’을 정하면 부족한 요금제를 자동으로 걸러 냅니다.</p>
+          </li>
+          <li>
+            <h3>할인 종료 후 요금 인상</h3>
+            <p>기간할인 요금제 2,214개 가운데 가장 흔한 할인 기간은 7개월(1,044개)이고, 할인 종료 후 월 요금 인상폭 중앙값은 18,235원입니다(2026-12-27 데이터 기준). 첫 달 요금만 보고 고르면 24개월 총액은 오히려 평생 요금제보다 비쌀 수 있으니, ‘N개월 뒤 XX,XXX원’ 경고 칩과 총액을 꼭 확인하세요.</p>
+          </li>
+          <li>
+            <h3>유심비·NFC 유심·eSIM</h3>
+            <p>일반 유심은 2,200원~8,800원(중앙값 5,500원), NFC 유심은 더 비싼 경우가 많고, eSIM은 발급비 2,750원이 별도로 붙는 통신사가 있습니다. 유심 무료 요금제는 530개(2026-12-27 기준)뿐이니 유심비도 총액에 넣어 비교하세요.</p>
+          </li>
+          <li>
+            <h3>인터넷·가족 결합 할인 손실</h3>
+            <p>통신 3사 인터넷 결합·가족 결합 할인을 받고 있다면 알뜰폰으로 옮기는 순간 월 할인액이 사라집니다. 내 인터넷 청구서의 할인 금액을 ‘잃는 인터넷·가족 결합 할인’에 입력하면 후보 총액에 자동으로 더해집니다.</p>
+          </li>
+          <li>
+            <h3>최소 사용량·부가조건·선착순</h3>
+            <p>공개 데이터에서 ‘부가조건 없음’이 확인된 요금제는 2,122개(전체 3,847개)입니다. 나머지는 최소 사용 조건·개통 초기 의무 기간·가입 조건이 있거나 조건 없음이 확인되지 않은 요금제이므로 ‘부가조건 있음’ 칩을 확인하세요. 선착순·기간한정 평생 요금제(10개)는 가입 마감 날짜도 함께 표시합니다.</p>
+          </li>
+        </ol>
+
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+          <details open>
+            <summary>지금 요금제에서 알뜰폰으로 갈아타는 게 유리한지 어떻게 계산하나요?</summary>
+            <p>12·24·36개월 중 선택한 기간의 총액으로 비교합니다. 후보 요금제는 요금제 비용(기간할인이면 할인 개월은 할인 요금, 이후는 할인 후 요금) + 유심비 1회 + 갈아타서 잃는 인터넷·가족 결합 할인(월 입력값 × 개월)을 더하고, 현재 요금제는 월 부담 × 개월로 계산해 차이를 보여 줍니다. 통신 3사 요금제는 선택약정 25% 할인을 자동으로 적용합니다.</p>
+          </details>
+          <details>
+            <summary>테더링(핫스팟) 한도가 왜 중요한가요?</summary>
+            <p>차량 내비게이션·노트북·태블릿이 휴대폰 핫스팟을 쓰는 경우, 기본 데이터가 아무리 커도 테더링 한도까지만 고속으로 쓸 수 있습니다. 2026년 12월 27일 기준 이지모바일 이지 오래쓰는 무제한 125GB+5M은 월 22,400원으로 싸지만 테더링 한도가 5GB뿐이고, 쉐이크모바일 쉐이크 LTE 100GB+_밀리의서재는 월 25,900원 평생 요금에 테더링 100GB를 제공합니다. 최소 테더링 필터를 정하면, 싸지만 테더링이 부족한 요금제를 제외한 이유까지 보여 줍니다.</p>
+          </details>
+          <details>
+            <summary>기간할인 요금제는 몇 개월째부터 평생할인보다 비싸지나요?</summary>
+            <p>두 요금제의 누적 부담이 역전되는 달이 손익분기점입니다. 예를 들어 기간할인이 7개월 월 100원 → 이후 월 39,600원이고 평생할인이 평생 월 15,900원이면, 24개월 총액은 673,900원 대 381,600원으로 평생할인이 유리하고, 누적 합계는 12개월째부터 평생할인이 더 낮아집니다. 탭 2의 기간할인 vs 평생할인 직접 비교기에서 내 조건으로 계산할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>24개월 총액에 유심비와 인터넷 결합 할인 손실도 들어가나요?</summary>
+            <p>네. 유심비는 1회 비용으로 넣습니다. 유심 무료 요금제는 0원이고, 2026년 12월 27일 기준 공개 데이터에 유심비가 없는 535개 요금제는 유료 유심비 중앙값인 5,500원으로 가정합니다. 통신 3사 인터넷·가족 결합 할인을 받다가 알뜰폰으로 옮겨 잃게 되는 월 할인액을 입력하면, 그 금액 × 개월을 후보 쪽 비용에 더해 비교합니다.</p>
+          </details>
+          <details>
+            <summary>100GB+5Mbps처럼 적힌 요금제는 데이터 무제한인가요?</summary>
+            <p>기본 데이터 100GB를 다 쓰면 속도가 5Mbps로 줄어드는 대신 계속 쓸 수 있다는 뜻입니다. 5Mbps로는 720p 동영상 정도를 볼 수 있지만, 테더링(핫스팟)에는 별도 한도가 붙는 경우가 많으므로 핫스팟을 쓴다면 테더링 한도를 꼭 확인하세요. 소진 후 속도가 0이면 차단되거나 추가 요금이 붙습니다.</p>
+          </details>
+          <details>
+            <summary>이 사이트의 요금 데이터는 어디서 오며 얼마나 자주 바뀌나요?</summary>
+            <p>평생요금제닷컴(pyungyo.com)이 통신사 공식 홈페이지를 하루 5번(10:30·13:30·16:30·19:30·22:30 KST) 확인해 공개한 데이터를 CC BY 4.0 라이선스로 이용합니다. 이 사이트는 GitHub Actions로 하루 3번(11:00·17:00·23:00 KST) data/plans.json을 자동 갱신하며, 가입 전에는 반드시 통신사 공식 가입 화면에서 최종 금액과 조건을 확인하세요.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>알뜰폰 환승 판독기</strong>
+        <p>통신비를 아끼는 가장 확실한 방법은 ‘총액’으로 비교하는 것입니다.</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="./">판독기</a>
+        <a href="about.html">사이트 소개·계산 규칙</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="https://pyungyo.com/open/" target="_blank" rel="noopener noreferrer">원본 데이터(평생요금제닷컴)</a>
+      </nav>
+      <p class="footer-attrib" data-attribution>평생요금제닷컴(pyungyo.com) 집계 · 2026년 12월 27일 20:19 기준 · 가입 전 통신사 공식 화면에서 최종 금액과 조건을 확인하세요</p>
+      <p class="footer-note">이 사이트는 통신사·평생요금제닷컴과 제휴·대리 관계가 없으며, 가입을 중개하지 않습니다. 요금·조건은 통신사 사정으로 바뀔 수 있으니 가입 전에 통신사 공식 화면에서 최종 확인하세요. 데이터 라이선스: CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>
