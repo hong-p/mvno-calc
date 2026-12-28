@@ -143,12 +143,21 @@
           <div class="calc-grid">
             <div class="controls">
               <section class="panel" aria-labelledby="h-current">
-                <h2 id="h-current" class="panel-title">1. 지금 쓰는 요금제</h2>
+                <h2 id="h-current" class="panel-title">내 요금제</h2>
+
+                <fieldset class="field netgen-field">
+                  <legend class="sr-only">망 세대</legend>
+                  <div class="netgen-chips" role="radiogroup" aria-label="망 세대">
+                    <label class="netgen-chip is-active"><input type="radio" name="networkGen" value="all" checked><span>전체</span></label>
+                    <label class="netgen-chip"><input type="radio" name="networkGen" value="LTE"><span>LTE</span></label>
+                    <label class="netgen-chip"><input type="radio" name="networkGen" value="5G"><span>5G</span></label>
+                  </div>
+                </fieldset>
 
                 <div class="field plan-search">
-                  <label for="planSearch">내 요금제 검색해서 자동 채우기 <span class="opt">(선택)</span></label>
+                  <label for="planSearch">요금제 검색 <span class="opt">(선택)</span></label>
                   <div class="search-wrap">
-                    <input id="planSearch" name="planSearch" type="search" inputmode="search" placeholder="통신사·요금제명 (예: 유모바일 100, 엠모바일 15GB)" role="combobox" aria-expanded="false" aria-controls="plan-search-results" aria-autocomplete="list" aria-describedby="search-status">
+                    <input id="planSearch" name="planSearch" type="search" inputmode="search" placeholder="통신사·요금제명 (예: 유모바일 100)" role="combobox" aria-expanded="false" aria-controls="plan-search-results" aria-autocomplete="list" aria-describedby="search-status">
                     <ul id="plan-search-results" class="search-results" role="listbox" aria-label="검색된 요금제" hidden></ul>
                   </div>
                   <p id="search-status" class="hint" aria-live="polite"></p>
@@ -156,164 +165,150 @@
                 </div>
 
                 <div class="presets" role="group" aria-label="현재 요금제 예시">
-                  <button type="button" class="preset" data-preset="uplus">U+유모바일 100GB <span>38,200원</span></button>
-                  <button type="button" class="preset" data-preset="major">통신3사 69,000원 <span>선택약정 25%</span></button>
-                  <button type="button" class="preset" data-preset="value15">15GB 실속형 <span>19,900원</span></button>
-                </div>
-                <p id="preset-note" class="preset-note" hidden></p>
-
-                <div class="spec-block">
-                  <div class="spec-head">
-                    <span class="spec-title">내 요금제 스펙</span>
-                    <span class="spec-sub">고른 스펙 이상인 요금제만 후보로 비교해요</span>
-                  </div>
-
-                  <div class="field-row">
-                    <div class="field">
-                      <label for="minData">월 데이터</label>
-                      <select id="minData" name="minData">
-                        <option value="0">무관</option>
-                        <option value="1">1GB 이상</option>
-                        <option value="5">5GB 이상</option>
-                        <option value="10">10GB 이상</option>
-                        <option value="15">15GB 이상</option>
-                        <option value="30">30GB 이상</option>
-                        <option value="50">50GB 이상</option>
-                        <option value="70">70GB 이상</option>
-                        <option value="100" selected>100GB 이상</option>
-                        <option value="150">150GB 이상</option>
-                        <option value="200">200GB 이상</option>
-                      </select>
-                    </div>
-                    <div class="field">
-                      <label for="minTethering">테더링(핫스팟)</label>
-                      <select id="minTethering" name="minTethering">
-                        <option value="0">무관</option>
-                        <option value="5">5GB 이상</option>
-                        <option value="10" selected>10GB 이상</option>
-                        <option value="20">20GB 이상</option>
-                        <option value="50">50GB 이상</option>
-                        <option value="100">100GB 이상</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <fieldset class="field">
-                    <legend>소진 후 속도(QoS)</legend>
-                    <div class="chip-radios" role="radiogroup" aria-label="소진 후 속도(QoS)">
-                      <label class="chip-radio"><input type="radio" name="minQos" value="0"><span>무관</span></label>
-                      <label class="chip-radio"><input type="radio" name="minQos" value="400"><span>400kbps</span></label>
-                      <label class="chip-radio"><input type="radio" name="minQos" value="1000"><span>1Mbps</span></label>
-                      <label class="chip-radio"><input type="radio" name="minQos" value="3000"><span>3Mbps</span></label>
-                      <label class="chip-radio"><input type="radio" name="minQos" value="5000" checked><span>5Mbps+</span></label>
-                    </div>
-                  </fieldset>
-
-                  <fieldset class="field">
-                    <legend>통화</legend>
-                    <div class="chip-radios" role="radiogroup" aria-label="통화">
-                      <label class="chip-radio"><input type="radio" name="minVoice" value="0"><span>무관</span></label>
-                      <label class="chip-radio"><input type="radio" name="minVoice" value="100"><span>100분+</span></label>
-                      <label class="chip-radio"><input type="radio" name="minVoice" value="200"><span>200분+</span></label>
-                      <label class="chip-radio"><input type="radio" name="minVoice" value="300"><span>300분+</span></label>
-                      <label class="chip-radio"><input type="radio" name="minVoice" value="unlimited" checked><span>무제한</span></label>
-                    </div>
-                  </fieldset>
-
-                  <fieldset class="field">
-                    <legend>문자</legend>
-                    <div class="chip-radios" role="radiogroup" aria-label="문자">
-                      <label class="chip-radio"><input type="radio" name="minSms" value="0"><span>무관</span></label>
-                      <label class="chip-radio"><input type="radio" name="minSms" value="100"><span>100건+</span></label>
-                      <label class="chip-radio"><input type="radio" name="minSms" value="200"><span>200건+</span></label>
-                      <label class="chip-radio"><input type="radio" name="minSms" value="300"><span>300건+</span></label>
-                      <label class="chip-radio"><input type="radio" name="minSms" value="unlimited" checked><span>무제한</span></label>
-                    </div>
-                  </fieldset>
-
-                  <p class="hint">‘매일 NGB’ 데이터는 30일로 환산해 합산합니다(예: 매일 2GB → 월 60GB). 소진 후 속도제어(QoS) 요금제는 기본 제공량만 데이터로 셉니다. 통화·문자 ‘무제한’은 무제한 요금제만, ‘100분+·100건+’는 무제한이거나 그 이상 제공하는 요금제를 포함합니다.</p>
+                  <button type="button" class="preset" data-preset="uplus">U+100GB</button>
+                  <button type="button" class="preset" data-preset="major">3사 69,000</button>
+                  <button type="button" class="preset" data-preset="value15">15GB</button>
                 </div>
 
-                <div class="fee-block">
+                <div class="spec-grid">
                   <div class="field">
-                    <label for="currentFee" id="fee-label">현재 월 요금 (부가세 포함)</label>
-                    <div class="input-suffix">
-                      <input id="currentFee" name="currentFee" type="number" inputmode="numeric" min="0" step="100" value="38200" placeholder="비우면 스펙 기준 최저가" aria-describedby="fee-hint current-hint">
-                      <span>원</span>
-                    </div>
-                    <p id="fee-hint" class="hint">지금 내는 월 요금을 넣으면 절약액을 계산해요. 비워 두거나 0원이면 <strong>「내 스펙 기준 최저가」</strong>만 보여 드려요.</p>
-                  </div>
-
-                  <fieldset class="field">
-                    <legend>현재 요금제 유형</legend>
-                    <div class="seg" role="radiogroup" aria-label="현재 요금제 유형">
-                      <label class="seg-option is-active"><input type="radio" name="currentType" value="mvno" checked><span>알뜰폰</span></label>
-                      <label class="seg-option"><input type="radio" name="currentType" value="major"><span>통신3사 <small>선택약정 25% 자동 반영</small></span></label>
-                    </div>
-                  </fieldset>
-
-                  <div class="field">
-                    <label for="bundleDiscount">잃는 인터넷·가족 결합 할인 (월)</label>
-                    <div class="input-suffix">
-                      <input id="bundleDiscount" name="bundleDiscount" type="number" inputmode="numeric" min="0" step="1000" value="0">
-                      <span>원</span>
-                    </div>
-                    <p class="hint">통신3사 인터넷 결합 등 갈아타면 못 받게 되는 월 할인액. 없으면 0원.</p>
-                  </div>
-
-                  <fieldset class="field">
-                    <legend>비교 기간</legend>
-                    <div class="seg seg-3" role="radiogroup" aria-label="비교 기간">
-                      <label class="seg-option"><input type="radio" name="horizon" value="12"><span>12개월</span></label>
-                      <label class="seg-option is-active"><input type="radio" name="horizon" value="24" checked><span>24개월</span></label>
-                      <label class="seg-option"><input type="radio" name="horizon" value="36"><span>36개월</span></label>
-                    </div>
-                  </fieldset>
-                  <p id="current-hint" class="current-hint" aria-live="polite"></p>
-                </div>
-              </section>
-
-              <section class="panel" aria-labelledby="h-filter">
-                <h2 id="h-filter" class="panel-title">2. 추가 필터</h2>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="network">통신망</label>
-                    <select id="network" name="network">
-                      <option value="all">전체</option>
-                      <option value="SKT">SKT망</option>
-                      <option value="KT">KT망</option>
-                      <option value="LGU">LG U+망</option>
+                    <label for="minData">데이터</label>
+                    <select id="minData" name="minData">
+                      <option value="0">무관</option>
+                      <option value="1">1GB+</option>
+                      <option value="5">5GB+</option>
+                      <option value="10">10GB+</option>
+                      <option value="15">15GB+</option>
+                      <option value="30">30GB+</option>
+                      <option value="50">50GB+</option>
+                      <option value="70">70GB+</option>
+                      <option value="100" selected>100GB+</option>
+                      <option value="150">150GB+</option>
+                      <option value="200">200GB+</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="rateType">요금 유형</label>
-                    <select id="rateType" name="rateType">
-                      <option value="all">전체(기간할인 포함)</option>
-                      <option value="stable">평생·정가만</option>
-                      <option value="period">기간할인만</option>
+                    <label for="minQos">소진 후 속도</label>
+                    <select id="minQos" name="minQos">
+                      <option value="0">무관</option>
+                      <option value="400">400kbps+</option>
+                      <option value="1000">1Mbps+</option>
+                      <option value="3000">3Mbps+</option>
+                      <option value="5000" selected>5Mbps+</option>
                     </select>
                   </div>
-                </div>
-
-                <div class="field">
-                  <label for="sort">정렬</label>
-                  <select id="sort" name="sort">
-                    <option value="total">총액 낮은 순</option>
-                    <option value="fee">월 기본료 낮은 순</option>
-                    <option value="save">절약액 큰 순</option>
-                  </select>
-                </div>
-                <p class="hint">‘평생·정가만’은 할인 기간이 정해진 N개월 특가(기간할인)를 빼고 평생·정가·종료일 없는 할인·선착순 평생 요금제만 봅니다.</p>
-
-                <fieldset class="field">
-                  <legend>추가 조건</legend>
-                  <div class="toggles">
-                    <label class="toggle"><input type="checkbox" id="tgUsim" name="usimFreeOnly"><span>유심 무료만</span></label>
-                    <label class="toggle"><input type="checkbox" id="tgCondition" name="noConditionOnly"><span>부가조건 없음만</span></label>
-                    <label class="toggle"><input type="checkbox" id="tgBundle" name="bundleInternetOnly"><span>인터넷 결합 가능만</span></label>
+                  <div class="field">
+                    <label for="minVoice">통화</label>
+                    <select id="minVoice" name="minVoice">
+                      <option value="0">무관</option>
+                      <option value="100">100분+</option>
+                      <option value="200">200분+</option>
+                      <option value="300">300분+</option>
+                      <option value="unlimited" selected>무제한</option>
+                    </select>
                   </div>
-                </fieldset>
-                <button type="button" id="btn-reset" class="btn btn-soft">조건 초기화</button>
+                  <div class="field">
+                    <label for="minSms">문자</label>
+                    <select id="minSms" name="minSms">
+                      <option value="0">무관</option>
+                      <option value="100">100건+</option>
+                      <option value="200">200건+</option>
+                      <option value="300">300건+</option>
+                      <option value="unlimited" selected>무제한</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="minTethering">테더링</label>
+                    <select id="minTethering" name="minTethering">
+                      <option value="0">무관</option>
+                      <option value="5">5GB+</option>
+                      <option value="10" selected>10GB+</option>
+                      <option value="20">20GB+</option>
+                      <option value="50">50GB+</option>
+                      <option value="100">100GB+</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="currentFee" id="fee-label">현재 월 요금 (선택)</label>
+                    <div class="input-suffix">
+                      <input id="currentFee" name="currentFee" type="number" inputmode="numeric" min="0" step="100" value="38200" placeholder="비우면 최저가 순" aria-describedby="current-hint">
+                      <span>원</span>
+                    </div>
+                  </div>
+                </div>
+                <p id="current-hint" class="current-hint" aria-live="polite"></p>
+
+                <details class="more-filters">
+                  <summary id="more-summary">세부 설정 · 24개월 · 전체요금</summary>
+                  <div class="more-body">
+                    <div class="field-row">
+                      <div class="field">
+                        <label for="network">통신망</label>
+                        <select id="network" name="network">
+                          <option value="all">전체</option>
+                          <option value="SKT">SKT망</option>
+                          <option value="KT">KT망</option>
+                          <option value="LGU">LG U+망</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="rateType">요금 유형</label>
+                        <select id="rateType" name="rateType">
+                          <option value="all">전체(기간할인 포함)</option>
+                          <option value="stable">평생·정가만</option>
+                          <option value="period">기간할인만</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <fieldset class="field">
+                      <legend>현재 요금제 유형</legend>
+                      <div class="seg" role="radiogroup" aria-label="현재 요금제 유형">
+                        <label class="seg-option is-active"><input type="radio" name="currentType" value="mvno" checked><span>알뜰폰</span></label>
+                        <label class="seg-option"><input type="radio" name="currentType" value="major"><span>통신3사 <small>선택약정 25% 자동 반영</small></span></label>
+                      </div>
+                    </fieldset>
+
+                    <fieldset class="field">
+                      <legend>비교 기간</legend>
+                      <div class="seg seg-3" role="radiogroup" aria-label="비교 기간">
+                        <label class="seg-option"><input type="radio" name="horizon" value="12"><span>12개월</span></label>
+                        <label class="seg-option is-active"><input type="radio" name="horizon" value="24" checked><span>24개월</span></label>
+                        <label class="seg-option"><input type="radio" name="horizon" value="36"><span>36개월</span></label>
+                      </div>
+                    </fieldset>
+
+                    <div class="field-row">
+                      <div class="field">
+                        <label for="bundleDiscount">잃는 결합 할인 (월)</label>
+                        <div class="input-suffix">
+                          <input id="bundleDiscount" name="bundleDiscount" type="number" inputmode="numeric" min="0" step="1000" value="0">
+                          <span>원</span>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="sort">정렬</label>
+                        <select id="sort" name="sort">
+                          <option value="total">총액 낮은 순</option>
+                          <option value="fee">월 기본료 낮은 순</option>
+                          <option value="save">절약액 큰 순</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <fieldset class="field">
+                      <legend>추가 조건</legend>
+                      <div class="toggles">
+                        <label class="toggle"><input type="checkbox" id="tgUsim" name="usimFreeOnly"><span>유심 무료만</span></label>
+                        <label class="toggle"><input type="checkbox" id="tgCondition" name="noConditionOnly"><span>부가조건 없음만</span></label>
+                        <label class="toggle"><input type="checkbox" id="tgBundle" name="bundleInternetOnly"><span>인터넷 결합 가능만</span></label>
+                      </div>
+                    </fieldset>
+
+                    <p class="hint more-note">매일 NGB 데이터는 ×30일 환산 · 통화·문자 ‘무제한’은 무제한 요금제만 · ‘평생·정가만’은 기간할인 제외</p>
+                    <button type="button" id="btn-reset" class="btn btn-soft">조건 초기화</button>
+                  </div>
+                </details>
               </section>
             </div>
             <div class="results-col">

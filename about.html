@@ -64,14 +64,15 @@
 
         <h3>3. 내 요금제 스펙과 필터</h3>
         <ul>
-          <li><strong>내 요금제 검색해서 자동 채우기</strong>: 통신사명·요금제명·데이터 용량으로 요금제를 검색해 고르면 데이터·QoS·통화·문자·테더링 스펙과 월 요금을 가까운 단계로 자동 입력합니다.</li>
-          <li><strong>월 데이터</strong>: <code>기본 데이터(dataGb) + 매일 데이터(dailyDataGb) × 30일</code>로 환산해 비교합니다. 소진 후 속도제어(QoS) 요금제는 기본 제공량만 데이터로 셉니다.</li>
+          <li><strong>망 세대(전체 · LTE · 5G)</strong>: 선택한 망 세대의 요금제만 봅니다. ‘전체’에서는 LTE·5G와 망 세대가 표기되지 않은 요금제까지 함께 비교하고, ‘LTE’ 또는 ‘5G’를 고르면 그 세대가 아닌 요금제는 제외합니다.</li>
+          <li><strong>요금제 검색</strong>: 통신사명·요금제명·데이터 용량으로 요금제를 검색해 고르면 데이터·QoS·통화·문자·테더링 스펙과 월 요금을 가까운 단계로 자동 입력합니다. 망 세대 칩은 ‘전체’를 유지합니다.</li>
+          <li><strong>데이터</strong>: <code>기본 데이터(dataGb) + 매일 데이터(dailyDataGb) × 30일</code>로 환산해 비교합니다. 소진 후 속도제어(QoS) 요금제는 기본 제공량만 데이터로 셉니다.</li>
           <li><strong>소진 후 속도(QoS)</strong>: <code>qosKbps</code>가 선택한 값 이상인 요금제만 봅니다. 0은 소진 후 차단·과금입니다.</li>
           <li><strong>통화</strong>: ‘무제한’은 <code>voiceUnlimited</code> 요금제만, ‘100분+·200분+·300분+’는 무제한이거나 <code>voiceMin</code>이 그 이상인 요금제를 포함합니다.</li>
           <li><strong>문자</strong>: ‘무제한’은 <code>smsUnlimited</code> 요금제만, ‘100건+·200건+·300건+’는 무제한이거나 <code>smsCount</code>가 그 이상인 요금제를 포함합니다.</li>
           <li><strong>테더링(핫스팟)</strong>: <code>tetheringGb</code>가 선택한 값 이상인 요금제만 봅니다. 테더링 한도가 표기되지 않은 요금제는 제외되며 ‘테더링 한도 미표기’로 안내합니다. <code>tetheringKind</code>가 ‘기본 제공량과 동일(base)’이면 기본 데이터와 같은 한도, ‘별도 한도(amount)’이면 별도로 적힌 한도입니다.</li>
           <li><strong>현재 월 요금(선택)</strong>: 입력하면 지금 요금제와 총액을 비교해 갈아타기/유지 유리와 절약액을 계산합니다. 비워 두거나 0원이면 ‘내 스펙 기준 최저가’ 모드로 조건에 맞는 가장 싼 후보를 보여 줍니다.</li>
-          <li><strong>추가 필터</strong>: 통신망(<code>mno</code>), 요금 유형(‘평생·정가만’은 기간할인 제외, ‘기간할인만’은 기간할인만), 유심 무료(<code>usimFree</code>), 부가조건 없음(<code>noCondition</code>), 인터넷 결합 가능(<code>bundleInternet</code>).</li>
+          <li><strong>세부 설정(접힘)</strong>: 통신망(<code>mno</code>), 요금 유형(‘평생·정가만’은 기간할인 제외, ‘기간할인만’은 기간할인만), 현재 요금제 유형(알뜰폰/통신3사 25%), 비교 기간(12·24·36개월), 잃는 결합 할인, 정렬, 유심 무료(<code>usimFree</code>), 부가조건 없음(<code>noCondition</code>), 인터넷 결합 가능(<code>bundleInternet</code>).</li>
         </ul>
 
         <h3>4. 기간할인 vs 평생할인 비교기</h3>

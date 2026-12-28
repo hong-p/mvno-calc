@@ -36,25 +36,24 @@
   var SEARCH_LIMIT = 8;
 
   // 필터를 평가하는 순서(먼저 걸린 이유 하나로 분류)
-  var FAIL_REASONS = ['rate', 'network', 'data', 'qos', 'tethering', 'tetheringUnknown', 'voice', 'sms', 'usim', 'condition', 'bundle'];
+  var FAIL_REASONS = ['rate', 'network', 'networkGen', 'data', 'qos', 'tethering', 'tetheringUnknown', 'voice', 'sms', 'usim', 'condition', 'bundle'];
   // '더 싼데 빠진 요금제' 안내에서 보여 줄 순서 (테더링·속도·통신망처럼 사용자가 일부러 건 조건을 위로, 데이터는 기본 조건이라 맨 아래)
-  var FAIL_DISPLAY_ORDER = ['tethering', 'tetheringUnknown', 'qos', 'network', 'rate', 'voice', 'sms', 'usim', 'condition', 'bundle', 'data'];
+  var FAIL_DISPLAY_ORDER = ['tethering', 'tetheringUnknown', 'qos', 'network', 'networkGen', 'rate', 'voice', 'sms', 'usim', 'condition', 'bundle', 'data'];
+
+  var NETWORK_GEN_LABEL = { all: '전체(LTE·5G)', LTE: 'LTE', '5G': '5G' };
 
   var PRESETS = {
     uplus: {
-      currentFee: 38200, currentType: 'mvno', bundleDiscount: 0,
-      minData: 100, minQos: 5000, minVoice: 'unlimited', minSms: 'unlimited', minTethering: 10,
-      note: 'U+유모바일 LTE 스페셜 플러스(월 38,200원) 기준: 데이터 100GB+ · QoS 5Mbps+ · 통화·문자 무제한 · 테더링 10GB+(내 요금제는 11GB)로 맞췄어요.'
+      currentFee: 38200, currentType: 'mvno', bundleDiscount: 0, networkGen: 'all',
+      minData: 100, minQos: 5000, minVoice: 'unlimited', minSms: 'unlimited', minTethering: 10
     },
     major: {
-      currentFee: 69000, currentType: 'major', bundleDiscount: 0,
-      minData: 100, minQos: 0, minVoice: 'unlimited', minSms: 'unlimited', minTethering: 0,
-      note: '통신3사 69,000원 요금제에 선택약정 25%를 적용해 월 51,750원으로 계산합니다. 데이터 100GB+ · 통화·문자 무제한 스펙과 비교해요.'
+      currentFee: 69000, currentType: 'major', bundleDiscount: 0, networkGen: 'all',
+      minData: 100, minQos: 0, minVoice: 'unlimited', minSms: 'unlimited', minTethering: 0
     },
     value15: {
-      currentFee: 19900, currentType: 'mvno', bundleDiscount: 0,
-      minData: 15, minQos: 0, minVoice: 100, minSms: 100, minTethering: 0,
-      note: '데이터 15GB+ · 통화 100분+ · 문자 100건+ 실속형 요금제와 비교하도록 맞췄어요.'
+      currentFee: 19900, currentType: 'mvno', bundleDiscount: 0, networkGen: 'all',
+      minData: 15, minQos: 0, minVoice: 100, minSms: 100, minTethering: 0
     }
   };
 
@@ -216,6 +215,7 @@
       minData: Math.max(0, num(f.minData)),
       minQos: Math.max(0, num(f.minQos)),
       network: ['SKT', 'KT', 'LGU'].indexOf(f.network) !== -1 ? f.network : 'all',
+      networkGen: (f.networkGen === 'LTE' || f.networkGen === '5G') ? f.networkGen : 'all',
       minTethering: Math.max(0, num(f.minTethering)),
       minVoice: minVoice,
       minSms: minSms,
@@ -252,6 +252,7 @@
     if (f.rateType === 'stable' && plan.type === 'period') return 'rate';
     if (f.rateType === 'period' && plan.type !== 'period') return 'rate';
     if (f.network !== 'all' && plan.mno !== f.network) return 'network';
+    if (f.networkGen !== 'all' && plan.network !== f.networkGen) return 'networkGen';
     if (planMonthlyData(plan) + 1e-9 < f.minData) return 'data';
     if (num(plan.qosKbps) + 1e-9 < f.minQos) return 'qos';
     if (f.minTethering > 0) {
@@ -270,6 +271,7 @@
     switch (reason) {
       case 'rate': return f.rateType === 'period' ? '기간할인 요금제 아님' : '요금 유형(평생·정가만)';
       case 'network': return '통신망 불일치';
+      case 'networkGen': return 'LTE/5G 망 세대 불일치';
       case 'data': return '데이터 ' + formatGb(f.minData) + ' 미만';
       case 'qos': return '소진 후 속도 ' + formatQos(f.minQos) + ' 미만';
       case 'tethering': return '테더링 ' + formatGb(f.minTethering) + ' 미달';
@@ -287,6 +289,7 @@
   function specBadgeTexts(f) {
     var nf = (f && f.minVoice !== undefined && f.minSms !== undefined) ? f : normalizeFilter(f);
     var out = [];
+    if (nf.networkGen === 'LTE' || nf.networkGen === '5G') out.push(nf.networkGen);
     if (nf.minData > 0) out.push('데이터 ' + formatGb(nf.minData) + '+');
     if (nf.minQos > 0) out.push('QoS ' + formatQos(nf.minQos) + '+');
     if (nf.minVoice === 'unlimited') out.push('통화 무제한');
@@ -295,6 +298,27 @@
     else if (nf.minSms > 0) out.push('문자 ' + formatWon(nf.minSms) + '건+');
     if (nf.minTethering > 0) out.push('테더링 ' + formatGb(nf.minTethering) + '+');
     return out;
+  }
+
+  /** 판정 박스 상단의 작은 스펙 한 줄 (예: '전체(LTE·5G) · 100GB+ · 5Mbps+ · 통화/문자 무제한 · 테더링 10GB+') */
+  function specSummaryText(f) {
+    var nf = (f && f.minVoice !== undefined && f.minSms !== undefined && f.networkGen !== undefined) ? f : normalizeFilter(f);
+    var parts = [NETWORK_GEN_LABEL[nf.networkGen] || NETWORK_GEN_LABEL.all];
+    if (nf.network !== 'all') parts.push(MNO_LABEL[nf.network] || nf.network);
+    if (nf.rateType === 'stable') parts.push('평생·정가만');
+    else if (nf.rateType === 'period') parts.push('기간할인만');
+    if (nf.minData > 0) parts.push(formatGb(nf.minData) + '+');
+    if (nf.minQos > 0) parts.push(formatQos(nf.minQos) + '+');
+    var voice = nf.minVoice === 'unlimited' ? '무제한' : (nf.minVoice > 0 ? formatWon(nf.minVoice) + '분+' : '');
+    var sms = nf.minSms === 'unlimited' ? '무제한' : (nf.minSms > 0 ? formatWon(nf.minSms) + '건+' : '');
+    if (voice && sms && voice === sms) parts.push('통화/문자 ' + voice);
+    else {
+      if (voice) parts.push('통화 ' + voice);
+      if (sms) parts.push('문자 ' + sms);
+    }
+    if (nf.minTethering > 0) parts.push('테더링 ' + formatGb(nf.minTethering) + '+');
+    if (parts.length === 1) return parts[0] + ' · 스펙 조건 없음';
+    return parts.join(' · ');
   }
 
   /**
@@ -671,6 +695,7 @@
       minData: PRESETS.uplus.minData,
       minQos: PRESETS.uplus.minQos,
       network: 'all',
+      networkGen: 'all',
       minTethering: PRESETS.uplus.minTethering,
       minVoice: PRESETS.uplus.minVoice,
       minSms: PRESETS.uplus.minSms,
@@ -686,7 +711,8 @@
     activePreset: 'uplus',
     searchResults: [],
     searchActive: -1,
-    pickedPlanId: null
+    pickedPlanId: null,
+    exOpen: false
   };
 
   function $(id) { return document.getElementById(id); }
@@ -744,10 +770,12 @@
     return '문자 별도';
   }
 
-  /** 검색 결과 한 줄 요약 (예: 월 38,200원 · 데이터 100GB · QoS 5Mbps · 통화 무제한 · 문자 무제한 · 테더링 11GB) */
+  /** 검색 결과 한 줄 요약 (예: 월 38,200원 · LTE · 데이터 100GB · QoS 5Mbps · 통화 무제한 · 문자 무제한 · 테더링 11GB) */
   function searchItemMeta(plan) {
     var gb = planMonthlyData(plan);
-    var bits = ['월 ' + formatWon(plan.fee) + '원', '데이터 ' + (gb > 0 ? formatGb(gb) : '없음')];
+    var bits = ['월 ' + formatWon(plan.fee) + '원'];
+    if (plan.network) bits.push(plan.network);
+    bits.push('데이터 ' + (gb > 0 ? formatGb(gb) : '없음'));
     var qos = num(plan.qosKbps);
     if (qos > 0) bits.push('QoS ' + formatQos(qos));
     bits.push(plan.voiceUnlimited ? '통화 무제한' : (plan.voiceMin != null ? '통화 ' + formatWon(plan.voiceMin) + '분' : '통화 별도'));
@@ -768,7 +796,7 @@
     return '유심 ' + formatWon(cost.usimWon) + '원';
   }
 
-  /** 자동 경고·안내 칩 */
+  /** 자동 경고·안내 칩 (유심 정보는 카드 스펙 요약 줄에 있으므로 제외) */
   function planChips(plan, ctx) {
     var chips = [];
     var gb = num(plan.dataGb);
@@ -784,13 +812,33 @@
     if (plan.type === 'nodate') chips.push({ tone: 'info', text: '종료일 없는 할인', title: '할인 종료일이 정해져 있지 않은 요금제입니다. 통신사 사정으로 바뀔 수 있습니다.' });
     if (plan.type === 'limited') chips.push({ tone: 'warn', text: '선착순·기간한정', title: '선착순 또는 가입 기한이 있는 평생 요금제입니다.' });
     if (plan.signupUntil) chips.push({ tone: 'warn', text: '가입 마감 ' + formatKstDate(plan.signupUntil), title: '이 날짜 이후에는 가입할 수 없을 수 있습니다.' });
-    if (plan.usimFree) chips.push({ tone: 'good', text: '유심 무료' });
-    else if (plan.usimWon === null || plan.usimWon === undefined) chips.push({ tone: 'warn-soft', text: '유심비 미표기', title: '유심비가 공개 데이터에 없어 일반유심 기준 ' + formatWon(ctx.assumedUsimWon) + '원으로 가정해 계산했습니다.' });
-    else chips.push({ tone: 'info', text: '유심비 ' + formatWon(plan.usimWon) + '원' });
     if (plan.noCondition === false) chips.push({ tone: 'warn-soft', text: '부가조건 있음', title: "최소 사용 조건·의무 기간·가입 조건이 있거나 '조건 없음'이 확인되지 않은 요금제입니다." });
     if (plan.bundleInternet) chips.push({ tone: 'good', text: '인터넷 결합 가능' });
     if (plan.bundleMobile) chips.push({ tone: 'info', text: '모바일 결합 가능' });
     return chips;
+  }
+
+  /** 후보 카드의 한 줄 스펙 요약 (예: '150GB · 5Mbps · 통화/문자 무제한 · 테더링 10GB · 유심 0원') */
+  function cardSpecSummary(plan, cost) {
+    var bits = [];
+    var gb = planMonthlyData(plan);
+    var daily = num(plan.dailyDataGb);
+    if (gb > 0) bits.push(formatGb(gb) + (daily > 0 ? '(매일 ' + formatGb(daily) + ')' : ''));
+    else bits.push('데이터 없음');
+    var qos = num(plan.qosKbps);
+    bits.push(qos > 0 ? formatQos(qos) : '소진 후 차단');
+    var voice = plan.voiceUnlimited ? '무제한' : (plan.voiceMin != null ? formatWon(plan.voiceMin) + '분' : '별도');
+    var sms = plan.smsUnlimited ? '무제한' : (plan.smsCount != null ? formatWon(plan.smsCount) + '건' : '별도');
+    if (voice === '무제한' && sms === '무제한') bits.push('통화/문자 무제한');
+    else {
+      bits.push('통화 ' + voice);
+      bits.push('문자 ' + sms);
+    }
+    bits.push(plan.tetheringGb == null ? '테더링 미표기' : '테더링 ' + formatGb(plan.tetheringGb));
+    if (cost) {
+      bits.push(cost.usimFree ? '유심 0원' : (cost.usimAssumed ? '유심 ' + formatWon(cost.usimWon) + '원(가정)' : '유심 ' + formatWon(cost.usimWon) + '원'));
+    }
+    return bits.join(' · ');
   }
 
   function renderCard(item, ctx) {
@@ -816,11 +864,11 @@
       if (item.rank === 1) saveLine = '<p class="card-save best">내 스펙 기준 최저가</p>';
       else saveLine = '<p class="card-save gap">최저가보다 <strong>+' + formatWon(item.cost.total - ctx.bestTotal) + '원</strong> <span class="muted">(' + months + '개월)</span></p>';
     } else if (item.savings > 0) {
-      saveLine = '<p class="card-save up">현재 요금제보다 <strong>' + formatWon(item.savings) + '원 절약</strong> <span class="muted">(월평균 ' + formatWon(item.savings / months) + '원)</span></p>';
+      saveLine = '<p class="card-save up">현재보다 <strong>' + formatWon(item.savings) + '원 절약</strong> <span class="muted">(월 ' + formatWon(item.savings / months) + '원)</span></p>';
     } else if (item.savings === 0) {
       saveLine = '<p class="card-save same">현재 요금제와 ' + months + '개월 총액이 같습니다</p>';
     } else {
-      saveLine = '<p class="card-save down">현재 요금제보다 <strong>' + formatWon(-item.savings) + '원 비쌈</strong></p>';
+      saveLine = '<p class="card-save down">현재보다 <strong>' + formatWon(-item.savings) + '원 비쌈</strong></p>';
     }
 
     var chipsHtml = planChips(p, ctx).map(function (ch) {
@@ -828,23 +876,15 @@
     }).join('');
 
     var rankCls = item.rank <= 3 ? ' rank-top' : '';
-    var specs = ''
-      + '<li><span class="k">데이터</span>' + esc(dataSpecText(p)) + '</li>'
-      + '<li><span class="k">QoS</span>' + esc(qosSpecText(p)) + '</li>'
-      + '<li><span class="k">통화</span>' + esc(voiceSpecText(p)) + '</li>'
-      + '<li><span class="k">문자</span>' + esc(smsSpecText(p)) + '</li>'
-      + '<li><span class="k">테더링</span>' + esc(tetherSpecText(p)) + '</li>'
-      + '<li><span class="k">유심</span>' + esc(usimText(p, c, ctx.assumedUsimWon)) + '</li>'
-      + (p.bundleInternet ? '<li><span class="k">결합</span>인터넷 결합 가능</li>' : '')
-      + (p.bundleMobile ? '<li><span class="k">결합</span>모바일 결합 가능</li>' : '');
-
     var links = '';
     if (sourceUrl) {
-      links += '<a class="btn btn-primary" href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">통신사 공식 페이지에서 확인</a>';
+      links += '<a class="btn btn-primary" href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">공식 페이지에서 확인</a>';
     }
+    var moreInner = '<p class="card-breakdown">' + esc(breakdown) + '</p>';
     if (pageUrl) {
-      links += '<a class="btn btn-ghost" href="' + esc(pageUrl) + '" target="_blank" rel="noopener noreferrer">근거·확인 시각</a>';
+      moreInner += '<p class="card-source-link"><a href="' + esc(pageUrl) + '" target="_blank" rel="noopener noreferrer">근거 페이지(평생요금제닷컴)에서 보기</a></p>';
     }
+    moreInner += '<p class="card-checked">통신사 확인 ' + esc(formatKstDateTime(p.checkedAt) || '-') + (ctx.updatedLabel ? ' · 데이터 기준 ' + esc(ctx.updatedLabel) : '') + '</p>';
 
     return ''
       + '<article class="card' + (item.rank === 1 ? ' card-top' : '') + '" data-plan-id="' + esc(p.id) + '" data-rank="' + item.rank + '">'
@@ -857,12 +897,11 @@
       + '    <div class="price-now"><span class="price-label">월</span> <strong class="price-num">' + formatWon(p.fee) + '</strong><span class="price-unit">원</span>' + afterText + '</div>'
       + '    <div class="price-total"><span>' + months + '개월 총액</span> <strong>' + formatWon(c.total) + '원</strong></div>'
       + '  </div>'
-      + '  <p class="card-breakdown">' + esc(breakdown) + '</p>'
       + saveLine
-      + '  <ul class="card-specs">' + specs + '</ul>'
-      + '  <div class="chips">' + chipsHtml + '</div>'
+      + '  <p class="card-spec-line">' + esc(cardSpecSummary(p, c)) + '</p>'
+      + (chipsHtml ? '  <div class="chips">' + chipsHtml + '</div>' : '')
       + '  <div class="card-actions">' + links + '</div>'
-      + '  <p class="card-checked">통신사 확인 ' + esc(formatKstDateTime(p.checkedAt) || '-') + (ctx.updatedLabel ? ' · 데이터 기준 ' + esc(ctx.updatedLabel) : '') + '</p>'
+      + '  <details class="card-more"><summary>근거·확인 시각</summary>' + moreInner + '</details>'
       + '</article>';
   }
 
@@ -875,6 +914,7 @@
     if (reason === 'data') bits.push('데이터 ' + formatGb(planMonthlyData(p)));
     if (reason === 'qos') bits.push('소진 후 ' + formatQos(p.qosKbps));
     if (reason === 'network') bits.push(MNO_LABEL[p.mno] || p.mno);
+    if (reason === 'networkGen') bits.push(p.network || '망 세대 미표기');
     if (reason === 'voice' && ctx && ctx.filter) {
       var mv = ctx.filter.minVoice;
       bits.push(mv === 'unlimited' ? '통화 무제한 아님' : '통화 ' + (p.voiceUnlimited ? '무제한' : (p.voiceMin != null ? formatWon(p.voiceMin) + '분' : '별도')));
@@ -887,41 +927,37 @@
     return '<strong>' + esc(p.brand) + ' ' + esc(p.name) + '</strong> <span class="muted">(' + esc(bits.join(' · ')) + ')</span>';
   }
 
-  /** 상단 판정 박스의 '비교 기준 스펙' 배지 HTML */
+  /** 판정 박스 상단의 작은 스펙 한 줄 HTML */
   function specBadgeHtml(comp) {
-    var texts = comp.specBadges && comp.specBadges.length ? comp.specBadges : specBadgeTexts(comp.filter);
-    var chips = texts.length
-      ? texts.map(function (t) { return '<span class="spec-chip">' + esc(t) + '</span>'; }).join('')
-      : '<span class="spec-chip is-empty">스펙 조건 없음 (전체 요금제)</span>';
-    return '<div class="v-specs" aria-label="비교 기준 스펙"><span class="v-specs-title">비교 기준</span>' + chips + '</div>';
+    var text = specSummaryText(comp.filter);
+    return '<p class="v-spec-line" aria-label="비교 기준 스펙">' + esc(text) + '</p>';
   }
 
   function renderVerdict(comp) {
     var el = $('verdict');
     if (!el) return;
     var f = comp.filter;
-    var curLabel = f.currentType === 'major'
-      ? '통신3사 선택약정 25% 반영 월 ' + formatWon(comp.currentMonthly) + '원 (입력 ' + formatWon(f.currentFee) + '원 × 75%)'
-      : '월 ' + formatWon(comp.currentMonthly) + '원';
     var bundleNote = f.bundleDiscount > 0 ? ' · 결합 할인 손실 월 ' + formatWon(f.bundleDiscount) + '원 포함' : '';
+    var metaTail = '후보 ' + formatWon(comp.eligibleCount) + '개 / 전체 ' + formatWon(comp.totalPlans) + '개' + bundleNote;
     var html = '';
     var kind = comp.verdict.kind;
     if (kind === 'none') {
-      html = '<div class="verdict v-none">' + specBadgeHtml(comp) + '<div class="v-tag">조건에 맞는 후보 없음</div>'
-        + '<p class="v-title">조건을 조금 완화해 보세요</p>'
-        + '<p class="v-sub">현재 스펙 조건에 맞는 요금제가 없습니다. 데이터·QoS·통화·문자·테더링 중 하나를 낮춰 보세요.</p></div>';
-    } else if (kind === 'spec') {
-      var best0 = comp.best;
-      var bestBreak0 = '요금제 ' + formatWon(best0.cost.planCost) + '원 + 유심 ' + (best0.cost.usimFree ? '0원' : formatWon(best0.cost.usimWon) + '원' + (best0.cost.usimAssumed ? '(가정)' : '')) + (best0.cost.bundleCost > 0 ? ' + 결합 손실 ' + formatWon(best0.cost.bundleCost) + '원' : '');
+      html = '<div class="verdict v-none">' + specBadgeHtml(comp)
+        + '  <div class="v-main"><span class="v-tag">조건에 맞는 후보 없음</span><p class="v-title">조건을 조금 완화해 보세요</p></div>'
+        + '  <p class="v-meta">데이터·속도·통화·문자·테더링·망 세대 중 하나를 낮춰 보세요.</p>'
+        + '</div>';
+      el.innerHTML = html;
+      return;
+    }
+    var best = comp.best;
+    var bestLine = '<p class="v-best"><span class="v-k">1위</span> <strong>' + esc(best.plan.brand) + ' ' + esc(best.plan.name) + '</strong> · 월 ' + formatWon(best.plan.fee) + '원 · ' + comp.months + '개월 <strong>' + formatWon(best.cost.total) + '원</strong></p>';
+    if (kind === 'spec') {
       html = ''
         + '<div class="verdict v-switch">'
         + specBadgeHtml(comp)
-        + '  <div class="v-main"><span class="v-tag">내 스펙 기준 최저가</span><p class="v-title">' + esc(comp.months + '개월 최저 ' + formatWon(best0.cost.total) + '원') + '</p></div>'
-        + '  <div class="v-compare">'
-        + '    <div><span class="v-k">1위 후보</span> <strong>' + esc(best0.plan.brand) + ' ' + esc(best0.plan.name) + '</strong> · 월 ' + formatWon(best0.plan.fee) + '원 → ' + comp.months + '개월 <strong>' + formatWon(best0.cost.total) + '원</strong> <span class="muted">(' + esc(bestBreak0) + ')</span></div>'
-        + '    <div><span class="v-k">안내</span> 현재 월 요금을 입력하면 지금 요금제와 비교해 절약액을 계산해 드려요.</div>'
-        + '    <div class="v-meta">조건에 맞는 후보 <strong>' + formatWon(comp.eligibleCount) + '개</strong> / 전체 ' + formatWon(comp.totalPlans) + '개' + esc(bundleNote) + '</div>'
-        + '  </div>'
+        + '  <div class="v-main"><span class="v-tag">내 스펙 기준 최저가</span><p class="v-title">' + esc(comp.months + '개월 최저 ' + formatWon(best.cost.total) + '원') + '</p></div>'
+        + '  ' + bestLine
+        + '  <p class="v-meta">현재 월 요금을 넣으면 절약액을 계산해요 · ' + esc(metaTail) + '</p>'
         + '</div>';
     } else {
       var cls = kind === 'switch' ? 'v-switch' : 'v-stay';
@@ -930,17 +966,15 @@
       if (kind === 'switch') title = comp.months + '개월 총 ' + formatWon(comp.verdict.savings) + '원 절약';
       else if (kind === 'same') title = '지금 요금제와 ' + comp.months + '개월 총액이 같습니다';
       else title = '지금 요금제가 ' + comp.months + '개월 총 ' + formatWon(-comp.verdict.savings) + '원 저렴';
-      var best = comp.best;
-      var bestBreak = '요금제 ' + formatWon(best.cost.planCost) + '원 + 유심 ' + (best.cost.usimFree ? '0원' : formatWon(best.cost.usimWon) + '원' + (best.cost.usimAssumed ? '(가정)' : '')) + (best.cost.bundleCost > 0 ? ' + 결합 손실 ' + formatWon(best.cost.bundleCost) + '원' : '');
+      var curLabel = f.currentType === 'major'
+        ? '통신3사 선택약정 25% 반영 월 ' + formatWon(comp.currentMonthly) + '원'
+        : '월 ' + formatWon(comp.currentMonthly) + '원';
       html = ''
         + '<div class="verdict ' + cls + '">'
         + specBadgeHtml(comp)
         + '  <div class="v-main"><span class="v-tag">' + esc(tag) + '</span><p class="v-title">' + esc(title) + '</p></div>'
-        + '  <div class="v-compare">'
-        + '    <div><span class="v-k">현재</span> ' + esc(curLabel) + ' → ' + comp.months + '개월 <strong>' + formatWon(comp.currentTotal) + '원</strong></div>'
-        + '    <div><span class="v-k">1위 후보</span> <strong>' + esc(best.plan.brand) + ' ' + esc(best.plan.name) + '</strong> · 월 ' + formatWon(best.plan.fee) + '원 → ' + comp.months + '개월 <strong>' + formatWon(best.cost.total) + '원</strong> <span class="muted">(' + esc(bestBreak) + ')</span></div>'
-        + '    <div class="v-meta">조건에 맞는 후보 <strong>' + formatWon(comp.eligibleCount) + '개</strong> / 전체 ' + formatWon(comp.totalPlans) + '개' + esc(bundleNote) + '</div>'
-        + '  </div>'
+        + '  ' + bestLine
+        + '  <p class="v-meta">현재 ' + esc(curLabel) + ' → ' + comp.months + '개월 ' + formatWon(comp.currentTotal) + '원 · ' + esc(metaTail) + '</p>'
         + '</div>';
     }
     el.innerHTML = html;
@@ -957,11 +991,11 @@
       var examples = b.top.map(function (t) { return describeFailExample(t, b.reason, comp); }).join(' / ');
       return '<li><span class="ex-reason">' + esc(label) + ' · ' + formatWon(b.count) + '개</span> <span class="ex-ex">예: ' + examples + '</span></li>';
     }).join('');
-    el.innerHTML = '<div class="ex-box">'
-      + '<p class="ex-title">더 싼데 조건 때문에 빠진 요금제 <strong>' + formatWon(ex.total) + '개</strong></p>'
+    el.innerHTML = '<details class="ex-box"' + (state.exOpen ? ' open' : '') + '>'
+      + '<summary class="ex-summary"><span>더 싼데 조건 미달 요금제 <strong>' + formatWon(ex.total) + '개</strong></span></summary>'
       + '<ul class="ex-list">' + items + '</ul>'
-      + '<p class="ex-note">위 요금제들을 포함하면 순위가 바뀝니다. 데이터·QoS·통화·문자·테더링 조건을 바꿔 다시 확인해 보세요.</p>'
-      + '</div>';
+      + '<p class="ex-note">조건을 바꾸면 순위가 바뀔 수 있어요.</p>'
+      + '</details>';
   }
 
   function renderResults() {
@@ -1104,7 +1138,7 @@
     state.filter = normalizeFilter(state.filter);
     writeFilterToDom();
     renderCurrentHint();
-    setPresetNote('');
+    updatePresetActive();
     hideSearchResults();
     var inputEl = $('planSearch');
     if (inputEl) inputEl.value = plan.brand + ' ' + plan.name;
@@ -1120,23 +1154,46 @@
       var el = document.querySelector('input[name="' + name + '"]:checked');
       return el ? el.value : fallback;
     };
+    var selectVal = function (id, fallback) {
+      return $(id) ? $(id).value : fallback;
+    };
     state.filter = normalizeFilter({
       currentFee: $('currentFee') ? $('currentFee').value : state.filter.currentFee,
       currentType: checkedRadio('currentType', state.filter.currentType),
       bundleDiscount: $('bundleDiscount') ? $('bundleDiscount').value : 0,
       horizon: checkedRadio('horizon', state.filter.horizon),
-      minData: $('minData') ? $('minData').value : 0,
-      minQos: checkedRadio('minQos', state.filter.minQos),
-      minVoice: checkedRadio('minVoice', state.filter.minVoice),
-      minSms: checkedRadio('minSms', state.filter.minSms),
-      network: $('network') ? $('network').value : 'all',
-      minTethering: $('minTethering') ? $('minTethering').value : 0,
-      rateType: $('rateType') ? $('rateType').value : 'all',
+      minData: selectVal('minData', 0),
+      minQos: selectVal('minQos', 0),
+      minVoice: selectVal('minVoice', 0),
+      minSms: selectVal('minSms', 0),
+      network: selectVal('network', 'all'),
+      networkGen: checkedRadio('networkGen', 'all'),
+      minTethering: selectVal('minTethering', 0),
+      rateType: selectVal('rateType', 'all'),
       usimFreeOnly: $('tgUsim') ? $('tgUsim').checked : false,
       noConditionOnly: $('tgCondition') ? $('tgCondition').checked : false,
       bundleInternetOnly: $('tgBundle') ? $('tgBundle').checked : false,
-      sort: $('sort') ? $('sort').value : 'total'
+      sort: selectVal('sort', 'total')
     });
+  }
+
+  /** <details class="more-filters"> summary 문구를 현재 선택값으로 갱신 (기본: '세부 설정 · 24개월 · 전체요금') */
+  function updateMoreSummary() {
+    var el = $('more-summary');
+    if (!el) return;
+    var f = state.filter;
+    var parts = ['세부 설정', f.horizon + '개월'];
+    if (f.rateType === 'stable') parts.push('평생·정가만');
+    else if (f.rateType === 'period') parts.push('기간할인만');
+    else parts.push('전체요금');
+    if (f.currentType === 'major') parts.push('통신3사 25%');
+    if (f.network !== 'all') parts.push(MNO_LABEL[f.network] || f.network);
+    if (f.bundleDiscount > 0) parts.push('결합손실 ' + formatWon(f.bundleDiscount) + '원');
+    if (f.usimFreeOnly) parts.push('유심 무료');
+    if (f.noConditionOnly) parts.push('부가조건 없음');
+    if (f.bundleInternetOnly) parts.push('인터넷 결합');
+    if (f.sort !== 'total') parts.push(f.sort === 'fee' ? '월요금순' : '절약액순');
+    el.textContent = parts.join(' · ');
   }
 
   function writeFilterToDom() {
@@ -1149,6 +1206,9 @@
     }
     if ($('bundleDiscount')) $('bundleDiscount').value = f.bundleDiscount;
     if ($('minData')) $('minData').value = String(f.minData);
+    if ($('minQos')) $('minQos').value = String(f.minQos);
+    if ($('minVoice')) $('minVoice').value = String(f.minVoice);
+    if ($('minSms')) $('minSms').value = String(f.minSms);
     if ($('minTethering')) $('minTethering').value = String(f.minTethering);
     if ($('network')) $('network').value = f.network;
     if ($('rateType')) $('rateType').value = f.rateType;
@@ -1158,13 +1218,12 @@
     if ($('tgBundle')) $('tgBundle').checked = f.bundleInternetOnly;
     qsa('input[name="currentType"]').forEach(function (el) { el.checked = el.value === f.currentType; });
     qsa('input[name="horizon"]').forEach(function (el) { el.checked = Number(el.value) === f.horizon; });
-    qsa('input[name="minQos"]').forEach(function (el) { el.checked = String(el.value) === String(f.minQos); });
-    qsa('input[name="minVoice"]').forEach(function (el) { el.checked = String(el.value) === String(f.minVoice); });
-    qsa('input[name="minSms"]').forEach(function (el) { el.checked = String(el.value) === String(f.minSms); });
-    qsa('.seg-option, .chip-radio').forEach(function (el) {
+    qsa('input[name="networkGen"]').forEach(function (el) { el.checked = el.value === f.networkGen; });
+    qsa('.seg-option, .netgen-chip').forEach(function (el) {
       var input = el.querySelector('input');
       if (input) el.classList.toggle('is-active', input.checked);
     });
+    updateMoreSummary();
   }
 
   function renderCurrentHint() {
@@ -1172,21 +1231,18 @@
     if (!el) return;
     var f = state.filter;
     var feeLabel = $('fee-label');
-    if (feeLabel) feeLabel.textContent = f.currentType === 'major' ? '현재 월 요금 (선택약정 할인 전, 부가세 포함)' : '현재 월 요금 (부가세 포함)';
+    if (feeLabel) feeLabel.textContent = f.currentType === 'major' ? '현재 월 요금 (선택약정 전)' : '현재 월 요금 (선택)';
     if (!f.currentFee || f.currentFee <= 0) {
-      el.textContent = '현재 월 요금 없음 → 「내 스펙 기준 최저가」 모드로 ' + f.horizon + '개월 총액을 비교합니다' + (f.bundleDiscount > 0 ? ' (결합 할인 손실 월 ' + formatWon(f.bundleDiscount) + '원은 후보 쪽에 합산)' : '');
+      el.textContent = '요금을 비우면 「내 스펙 기준 최저가」로 비교해요';
       return;
     }
     var monthly = currentEffectiveMonthly(f.currentFee, f.currentType);
-    var base = '현재 부담: 월 ' + formatWon(monthly) + '원 · ' + f.horizon + '개월 ' + formatWon(monthly * f.horizon) + '원';
-    if (f.currentType === 'major') base += ' (선택약정 25% 적용' + (f.bundleDiscount > 0 ? ', 결합 할인 손실 월 ' + formatWon(f.bundleDiscount) + '원은 후보 쪽에 합산' : '') + ')';
-    else if (f.bundleDiscount > 0) base += ' (결합 할인 손실 월 ' + formatWon(f.bundleDiscount) + '원은 후보 쪽에 합산)';
+    var base = '지금 부담 월 ' + formatWon(monthly) + '원 · ' + f.horizon + '개월 ' + formatWon(monthly * f.horizon) + '원';
+    if (f.bundleDiscount > 0) base += ' · 결합 손실 월 ' + formatWon(f.bundleDiscount) + '원 후보에 합산';
     el.textContent = base;
   }
 
-  function setPresetNote(text) {
-    var el = $('preset-note');
-    if (el) { el.textContent = text || ''; el.hidden = !text; }
+  function updatePresetActive() {
     qsa('.preset').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-preset') === state.activePreset); });
   }
 
@@ -1197,6 +1253,7 @@
     state.filter.currentFee = pr.currentFee;
     state.filter.currentType = pr.currentType;
     state.filter.bundleDiscount = pr.bundleDiscount;
+    state.filter.networkGen = pr.networkGen || 'all';
     state.filter.minData = pr.minData;
     state.filter.minQos = pr.minQos;
     state.filter.minVoice = pr.minVoice;
@@ -1214,7 +1271,7 @@
     if (statusEl) statusEl.textContent = '';
     writeFilterToDom();
     renderCurrentHint();
-    setPresetNote(pr.note);
+    updatePresetActive();
     renderResults();
     if (!silent && state.plans) {
       var v = $('verdict');
@@ -1416,7 +1473,7 @@
     // 폼 초기값
     writeFilterToDom();
     renderCurrentHint();
-    setPresetNote(PRESETS[state.activePreset].note);
+    updatePresetActive();
     writeCompareToDom(COMPARE_DEFAULTS);
     renderCompare();
     renderAdSlots();
@@ -1491,7 +1548,7 @@
         readFilterFromDom();
         writeFilterToDom();
         renderCurrentHint();
-        setPresetNote(state.activePreset && PRESETS[state.activePreset] ? PRESETS[state.activePreset].note : '');
+        updatePresetActive();
         renderResults();
       };
       form.addEventListener('input', onChange);
@@ -1503,7 +1560,7 @@
       state.activePreset = null;
       state.filter = normalizeFilter({
         currentFee: state.filter.currentFee, currentType: state.filter.currentType, bundleDiscount: state.filter.bundleDiscount, horizon: state.filter.horizon,
-        minData: 0, minQos: 0, minVoice: 0, minSms: 0, network: 'all', minTethering: 0, rateType: 'all', sort: 'total',
+        minData: 0, minQos: 0, minVoice: 0, minSms: 0, network: 'all', networkGen: 'all', minTethering: 0, rateType: 'all', sort: 'total',
         voiceUnlimited: false, smsUnlimited: false, usimFreeOnly: false, noConditionOnly: false, bundleInternetOnly: false
       });
       state.visible = DEFAULT_VISIBLE;
@@ -1511,8 +1568,14 @@
       hideSearchResults();
       var si = $('planSearch'); if (si) si.value = '';
       var ss = $('search-status'); if (ss) ss.textContent = '';
-      writeFilterToDom(); renderCurrentHint(); setPresetNote(''); renderResults();
+      writeFilterToDom(); renderCurrentHint(); updatePresetActive(); renderResults();
     });
+
+    // '더 싼데 조건 미달 요금제' 열림 상태 유지 (details toggle 이벤트는 버블링하지 않아 캡처 단계로 수신)
+    document.addEventListener('toggle', function (ev) {
+      var t = ev && ev.target;
+      if (t && t.classList && t.classList.contains('ex-box')) state.exOpen = !!t.open;
+    }, true);
 
     var moreBtn = $('btn-more');
     if (moreBtn) moreBtn.addEventListener('click', function () { state.visible += PAGE_SIZE; renderResults(); });
@@ -1566,8 +1629,11 @@
     firstFailReason: firstFailReason,
     failReasonLabel: failReasonLabel,
     specBadgeTexts: specBadgeTexts,
+    specSummaryText: specSummaryText,
     runComparison: runComparison,
     planChips: planChips,
+    cardSpecSummary: cardSpecSummary,
+    NETWORK_GEN_LABEL: NETWORK_GEN_LABEL,
     // 검색·스펙 자동채우기
     normalizeSearchText: normalizeSearchText,
     planSearchText: planSearchText,
