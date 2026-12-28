@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-28T08:30:34.214Z",
-  "updatedAtKst": "2026-12-28 17:30 KST",
-  "fetchedAt": "2026-12-28T09:22:22.368Z",
-  "fetchedAtKst": "2026-12-28 18:22 KST",
-  "count": 3869,
+  "updatedAt": "2026-12-28T15:47:12.549Z",
+  "updatedAtKst": "2026-12-29 00:47 KST",
+  "fetchedAt": "2026-12-28T23:39:55.173Z",
+  "fetchedAtKst": "2026-12-29 08:39 KST",
+  "count": 3879,
   "carriers": 44,
   "carrierNames": [
     "고고모바일",
@@ -52,15 +52,15 @@
     "Well"
   ],
   "byType": {
-    "lifetime": 1043,
-    "flat": 300,
+    "lifetime": 1047,
+    "flat": 301,
     "limited": 13,
-    "period": 2228,
+    "period": 2233,
     "nodate": 285
   },
   "checkedAtRange": {
-    "from": "2026-12-28T07:36:43.395Z",
-    "to": "2026-12-28T08:26:24.731Z"
+    "from": "2026-12-28T13:35:45.473Z",
+    "to": "2026-12-28T15:46:04.809Z"
   },
   "columns": [
     "id",
