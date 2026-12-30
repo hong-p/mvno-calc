@@ -205,6 +205,14 @@ cpaBanner: {
 
 ## 11. 테스트
 
+손익분기점 사례의 6·12·24개월 총액, 할인 종료 경계, 유심비·결합 손실, 정적 본문·링크·sitemap 검사:
+
+```bash
+node --test scripts/breakeven.test.cjs
+```
+
+`breakeven.html`은 가상 사례 안내입니다. `./#case-six-months`는 기존 비교기에 이 사례만 미리 채웁니다. 기존 `./#compare`와 기본값은 유지합니다. 촬영안·측정 제약·검증 기록은 `docs/breakeven-experiment.md`에 있습니다.
+
 ```bash
 # 문법 검사
 node --check app.js && node --check config.js && node --check scripts/update-plans.mjs

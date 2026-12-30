@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6개월 할인, 언제부터 더 비쌀까? 알뜰폰 손익분기점 계산 사례</title>
+  <meta name="description" content="가상 요금제 A는 6개월 월 5천 원, 이후 2만5천 원. B는 월 1만5천 원. 12개월 동률과 24개월 12만 원 차이를 계산하고 유심비·결합 할인 손실을 따로 더해 봅니다.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="canonical" href="https://hong-p.github.io/mvno-calc/breakeven.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="알뜰폰 환승 판독기">
+  <meta property="og:title" content="6개월 할인, 언제부터 더 비쌀까?">
+  <meta property="og:description" content="12개월엔 18만 원으로 같아도 24개월엔 12만 원 차이. 가상 사례로 할인 종료·유심비·결합 손실을 계산합니다.">
+  <meta property="og:url" content="https://hong-p.github.io/mvno-calc/breakeven.html">
+  <meta property="og:image" content="https://hong-p.github.io/mvno-calc/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="6개월 할인, 언제부터 더 비쌀까?">
+  <meta name="twitter:description" content="가상 사례로 보는 알뜰폰 손익분기점과 놓치기 쉬운 추가 비용.">
+  <meta name="twitter:image" content="https://hong-p.github.io/mvno-calc/og-image.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "6개월 할인, 언제부터 더 비쌀까?",
+    "description": "가상 요금제로 계산하는 할인 종료 후 총액, 유심비와 결합 할인 손실.",
+    "inLanguage": "ko-KR",
+    "mainEntityOfPage": "https://hong-p.github.io/mvno-calc/breakeven.html",
+    "publisher": {"@type": "Organization", "name": "알뜰폰 환승 판독기"},
+    "image": "https://hong-p.github.io/mvno-calc/og-image.png"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="알뜰폰 환승 판독기 홈"><span class="brand-mark" aria-hidden="true">⇄</span><span class="brand-name">알뜰폰 환승 판독기</span></a>
+      <nav class="site-nav" aria-label="사이트 메뉴">
+        <a href="./">판독기</a><a href="breakeven.html" aria-current="page">손익분기점</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article class="page case-page">
+      <p class="case-kicker">가상 사례 · 특정 상품 추천 아님</p>
+      <h1>6개월 할인, 언제부터 더 비쌀까?</h1>
+      <p class="lead">첫 6개월은 A가 6만 원 저렴합니다. 그런데 12개월을 쓰면 두 요금제는 18만 원으로 같아지고, 24개월엔 B가 12만 원 저렴해집니다. 할인받는 달보다 <strong>앞으로 쓸 전체 기간</strong>을 먼저 정해야 하는 이유입니다.</p>
+      <p><a class="btn btn-primary" href="./#case-six-months">이 사례를 계산기에 넣어 보기</a></p>
+      <p class="hint">아래 숫자는 가입 가능한 상품이나 사용 후기가 아닙니다. 계산기 링크는 가상 조건을 미리 채우며, 각 금액은 직접 바꿀 수 있습니다.</p>
+
+      <h2 id="conditions">먼저, 비교 조건을 맞춥니다</h2>
+      <ul>
+        <li><strong>A:</strong> 1~6개월 월 5,000원, 7개월째부터 월 25,000원.</li>
+        <li><strong>B:</strong> 비교하는 기간 내내 월 15,000원.</li>
+        <li>두 요금제의 데이터·통화·테더링 조건이 내 사용량에 똑같이 맞고, 중간에 해지하거나 다시 이동하지 않는다고 가정합니다.</li>
+        <li>월 요금은 부가세 포함 가정입니다. 기본 비교에서는 유심비·결합 할인 손실·페이백을 모두 0원으로 둡니다.</li>
+      </ul>
+      <p>위약금, 단말기 할부금, 개통·배송·eSIM 발급비, 일할 청구, 초과 사용료와 카드 실적 할인은 계산하지 않았습니다. 실제 할인 종료일과 청구 주기는 가입 화면에서 확인해야 합니다. ‘평생할인’이라는 계산기 탭 이름도 실제 상품의 요금 유지를 보장하는 뜻은 아닙니다.</p>
+
+      <h2 id="totals">6·12·24개월 총액을 나란히 보면</h2>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <caption>기본 비교: 추가 비용을 넣기 전 누적 요금</caption>
+          <thead><tr><th scope="col">사용 기간</th><th scope="col">A 총액</th><th scope="col">B 총액</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">6개월</th><td>30,000원</td><td>90,000원</td></tr>
+            <tr><th scope="row">12개월</th><td>180,000원</td><td>180,000원</td></tr>
+            <tr><th scope="row">24개월</th><td>480,000원</td><td>360,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="formula-list">
+        <li>6개월: A = 5,000 × 6 = 30,000원. B = 15,000 × 6 = 90,000원.</li>
+        <li>12개월: A = 5,000 × 6 + 25,000 × 6 = 180,000원. B = 15,000 × 12 = 180,000원.</li>
+        <li>24개월: A = 5,000 × 6 + 25,000 × 18 = 480,000원. B = 15,000 × 24 = 360,000원.</li>
+      </ul>
+      <p>첫 6개월에 아낀 6만 원을 7개월째부터 매달 1만 원씩 더 내며 소진합니다. <strong>12개월 말에 동률, 13개월째부터 B의 누적 총액이 더 낮습니다.</strong> 이 사이트의 계산기는 ‘B가 처음 더 저렴해지는 달’을 표시하므로 결과가 13개월로 나옵니다. 할인 종료 직후인 7개월째에 누적 총액까지 바로 역전되는 것은 아닙니다.</p>
+      <p>6개월 이후 n개월을 쓸 때 동률 식은 30,000 + 25,000 × (n − 6) = 15,000 × n, 따라서 n = 12입니다.</p>
+
+      <h2 id="extras">유심비와 잃는 결합 할인도 더해 봅니다</h2>
+      <p>같은 두 요금제라도 부대비용이 다르면 동률인 달이 바뀝니다. 아래는 <strong>A를 고를 때만</strong> 비용이 더 붙고, B에는 붙지 않는 별도의 가정입니다. 실제로 어느 쪽에서 할인을 잃는지는 인터넷·가족 청구서를 보고 정하세요.</p>
+      <ol class="pitfalls">
+        <li><h3>A 유심비만 5,500원이라면</h3><p>12개월 A는 180,000 + 5,500 = <strong>185,500원</strong>, B는 180,000원입니다. 11개월에는 A 160,500원, B 165,000원이므로 B가 처음 더 저렴해지는 달은 12개월입니다. 유심비는 한 번만 더합니다.</p></li>
+        <li><h3>A에서만 매달 결합 할인 3,000원을 잃는다면</h3><p>12개월 A는 180,000 + 3,000 × 12 = <strong>216,000원</strong>, B는 180,000원입니다. 잃는 할인은 휴대폰 요금이 아니라 인터넷 청구서에 나타나더라도 가계의 추가 부담입니다. 9개월 A 132,000원·B 135,000원, 10개월 A 160,000원·B 150,000원으로 10개월째 역전됩니다.</p></li>
+        <li><h3>두 비용이 모두 A에 붙는다면</h3><p>12개월 A는 180,000 + 5,500 + 36,000 = <strong>221,500원</strong>입니다. B보다 41,500원 더 냅니다. 24개월에는 A 557,500원, B 360,000원으로 차이가 197,500원입니다.</p></li>
+      </ol>
+      <p>양쪽에 같은 유심비와 같은 결합 손실이 있다면 총액은 함께 늘어도 두 요금제의 차이는 그대로입니다. 이미 월 요금에서 뺀 할인을 ‘결합할인 차이’ 칸에 다시 넣으면 중복 계산됩니다.</p>
+
+      <h2 id="try">내 조건으로 바꿔 볼 차례입니다</h2>
+      <p><a href="./#case-six-months">사례가 입력된 비교 계산기</a>에서 A·B의 유심비와 ‘월 결합할인 차이’를 바꾸세요. 각 플랜을 선택할 때 잃는 월 할인액을 양수로 넣습니다. 이 사례에서는 월 페이백을 0원으로 유지합니다. 결과 표는 12·24·36개월을 보여 줍니다.</p>
+      <p>현재 쓰는 요금제를 유지할지부터 고민이라면 <a href="./">내 요금제 환승 판독기</a>에서 실제 청구액과 데이터·테더링 조건을 먼저 맞추세요. 계산 기준은 <a href="about.html">사이트 소개·계산 규칙</a>에 정리했습니다.</p>
+      <p class="case-takeaway">확인 순서는 간단합니다. 쓸 기간을 정하고, 할인 종료 후 요금을 넣고, 유심비와 잃는 할인을 더하세요. 마지막으로 데이터와 테더링이 충분한지 확인하면 됩니다.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><strong>알뜰폰 환승 판독기</strong><p>월 요금과 함께, 쓰는 기간의 총액을 비교합니다.</p></div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴"><a href="./">판독기</a><a href="breakeven.html">손익분기점 사례</a><a href="about.html">사이트 소개·계산 규칙</a><a href="privacy.html">개인정보처리방침</a></nav>
+      <p class="footer-note">이 페이지는 계산 방법을 설명하는 가상 사례입니다. 실제 가입 조건은 통신사 공식 화면에서 확인하세요.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -102,6 +102,11 @@ button, input, select { font: inherit; color: inherit; }
 .site-nav a { color: var(--muted); padding: 7px 9px; border-radius: 8px; font-weight: 600; }
 .site-nav a:hover { background: var(--surface-2); text-decoration: none; color: var(--text); }
 .site-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 2px; padding-block: 8px; }
+  .site-nav { flex-wrap: wrap; }
+  .site-nav a { white-space: nowrap; }
+}
 
 /* ── 히어로 ── */
 .hero { padding: 16px 0 10px; background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 100%); }
@@ -539,6 +544,12 @@ input[type="number"]:focus, input[type="search"]:focus, select:focus, button:foc
 .page table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .page th, .page td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
 .page .lead { font-size: 16px; color: var(--text-2); }
+
+/* 손익분기점 사례: 기존 콘텐츠·계산기 스타일을 공유합니다. */
+.case-page { max-width: 800px; margin-inline: auto; overflow-wrap: anywhere; }
+.case-page h1 { margin-top: 4px; }
+.case-page .case-kicker { color: var(--accent); font-size: 13px; font-weight: 700; }
+.case-page .case-takeaway { padding: 14px; background: var(--accent-soft); border-radius: var(--radius-sm); }
 
 /* ── 바닥글 ── */
 .site-footer { margin-top: 30px; border-top: 1px solid var(--border); background: var(--surface); padding: 22px 0 30px; }

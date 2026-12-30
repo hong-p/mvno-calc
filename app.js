@@ -62,6 +62,12 @@
     b: { fee: 15900, usimWon: 0, payback: 0, bundleLoss: 0 }
   };
 
+  // 손익분기점 안내의 가상 사례. URL에는 입력값 대신 고정된 사례 이름만 씁니다.
+  var COMPARE_CASE_SIX_MONTHS = {
+    a: { promoMonths: 6, promoFee: 5000, afterFee: 25000, usimWon: 0, payback: 0, bundleLoss: 0 },
+    b: { fee: 15000, usimWon: 0, payback: 0, bundleLoss: 0 }
+  };
+
   /* =====================================================================
    * 1. 작은 유틸
    * ===================================================================== */
@@ -1328,7 +1334,7 @@
       else {
         var prev = result.breakEven - 1;
         var gap = lifetimeCumulative(result.input.b, prev) - periodCumulative(result.input.a, prev);
-        sub.textContent = '1~' + prev + '개월은 기간할인이 ' + formatWon(gap) + '원 이득, ' + result.breakEven + '개월째부터 누적 합계가 역전됩니다.';
+        sub.textContent = (gap === 0 ? prev + '개월 시점에는 두 요금제의 누적 부담이 같습니다. ' : prev + '개월 시점에는 기간할인이 ' + formatWon(gap) + '원 이득입니다. ') + result.breakEven + '개월째부터 누적 합계가 역전됩니다.';
       }
     }
 
@@ -1474,7 +1480,9 @@
     writeFilterToDom();
     renderCurrentHint();
     updatePresetActive();
-    writeCompareToDom(COMPARE_DEFAULTS);
+    var isSixMonthCase = root.location && root.location.hash === '#case-six-months';
+    if ($('compare-case-note')) $('compare-case-note').hidden = !isSixMonthCase;
+    writeCompareToDom(isSixMonthCase ? COMPARE_CASE_SIX_MONTHS : COMPARE_DEFAULTS);
     renderCompare();
     renderAdSlots();
     renderCpaBanner();
@@ -1483,8 +1491,18 @@
     qsa('[role="tab"]').forEach(function (tab) {
       tab.addEventListener('click', function () { selectTab(tab.getAttribute('data-tab')); });
     });
-    var initialTab = (root.location && root.location.hash === '#compare') ? 'compare' : 'calc';
+    var initialTab = (isSixMonthCase || (root.location && root.location.hash === '#compare')) ? 'compare' : 'calc';
     selectTab(initialTab);
+    // 같은 문서 안의 뒤로·앞으로 이동이나 홈 링크에서도 진입 탭을 맞춥니다.
+    root.addEventListener('hashchange', function () {
+      var hash = root.location.hash;
+      if (hash === '#case-six-months') {
+        writeCompareToDom(COMPARE_CASE_SIX_MONTHS);
+        if ($('compare-case-note')) $('compare-case-note').hidden = false;
+        selectTab('compare');
+      } else if (hash === '#compare') selectTab('compare');
+      else if (!hash) selectTab('calc');
+    });
 
     // 프리셋
     qsa('.preset').forEach(function (btn) {
@@ -1589,7 +1607,11 @@
       cmpForm.addEventListener('submit', function (e) { e.preventDefault(); });
     }
     var cmpReset = $('btn-cmp-reset');
-    if (cmpReset) cmpReset.addEventListener('click', function () { writeCompareToDom(COMPARE_DEFAULTS); renderCompare(); });
+    if (cmpReset) cmpReset.addEventListener('click', function () {
+      writeCompareToDom(COMPARE_DEFAULTS);
+      if ($('compare-case-note')) $('compare-case-note').hidden = true;
+      renderCompare();
+    });
 
     loadData();
   }
@@ -1605,6 +1627,7 @@
     MAJOR_DISCOUNT_RATE: MAJOR_DISCOUNT_RATE,
     PRESETS: PRESETS,
     COMPARE_DEFAULTS: COMPARE_DEFAULTS,
+    COMPARE_CASE_SIX_MONTHS: COMPARE_CASE_SIX_MONTHS,
     FAIL_REASONS: FAIL_REASONS,
     FAIL_DISPLAY_ORDER: FAIL_DISPLAY_ORDER,
     DATA_STEPS: DATA_STEPS,
