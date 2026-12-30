@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const app = require('../app.js');
+const ads = require('../ads.js');
+const config = require('../config.js');
 const repo = path.join(__dirname, '..');
 
 test('six-month example: totals before, at and after the promotion boundary', () => {
@@ -65,5 +67,89 @@ test('navigation, static metadata and original sitemap paths survive', () => {
   const sitemap = fs.readFileSync(path.join(repo, 'sitemap.xml'), 'utf8');
   for (const suffix of ['', 'about.html', 'privacy.html', 'breakeven.html']) {
     assert.ok(sitemap.includes(`<loc>https://hong-p.github.io/mvno-calc/${suffix}</loc>`));
+  }
+});
+
+test('breakeven.html and index.html wire AdSense meta, loader, config and shared ads.js', () => {
+  const breakeven = fs.readFileSync(path.join(repo, 'breakeven.html'), 'utf8');
+  const index = fs.readFileSync(path.join(repo, 'index.html'), 'utf8');
+  const client = config.adsenseClient;
+
+  assert.match(client, /^ca-pub-\d+$/);
+  for (const html of [breakeven, index]) {
+    assert.ok(html.includes(`<meta name="google-adsense-account" content="${client}">`));
+    assert.ok(html.includes(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`));
+    assert.ok(html.includes('<script src="config.js" defer></script>'));
+    assert.ok(html.includes('<script src="ads.js" defer></script>'));
+    assert.ok(html.indexOf('<script src="config.js" defer></script>') < html.indexOf('<script src="ads.js" defer></script>'));
+  }
+  assert.ok(index.indexOf('<script src="ads.js" defer></script>') < index.indexOf('<script src="app.js" defer></script>'));
+  assert.ok(breakeven.includes('<div class="ad-slot" data-ad-position="inline" hidden></div>'));
+  assert.ok(breakeven.includes('<div class="ad-slot" data-ad-position="bottom" hidden></div>'));
+  assert.equal(config.adSlots.top, '7018650438');
+  assert.equal(config.adSlots.inline, '8140160413');
+  assert.equal(config.adSlots.bottom, '9261670396');
+  const tabCompareStart = index.indexOf('<section id="tab-compare"');
+  assert.ok(tabCompareStart >= 0, '#tab-compare exists');
+  // Find matching closing </section> for #tab-compare accounting for nested <section> tags
+  let depth = 0;
+  let tabCompareEnd = -1;
+  const tagRe = /<\/?section\b/g;
+  tagRe.lastIndex = tabCompareStart;
+  for (let m; (m = tagRe.exec(index)) !== null;) {
+    depth += m[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) { tabCompareEnd = m.index; break; }
+  }
+  const bottomSlotPos = index.indexOf('<div class="ad-slot" data-ad-position="bottom" hidden></div>');
+  assert.ok(tabCompareEnd > tabCompareStart, '#tab-compare closing tag found');
+  assert.ok(bottomSlotPos > tabCompareEnd, 'index.html bottom ad slot should be outside hidden #tab-compare');
+});
+
+test('ads.js renderAdSlots hides empty slots and renders configured slots once', () => {
+  function makeSlot(pos) {
+    const attrs = { 'data-ad-position': pos };
+    return {
+      hidden: true,
+      innerHTML: '',
+      getAttribute(k) { return Object.prototype.hasOwnProperty.call(attrs, k) ? attrs[k] : null; },
+      setAttribute(k, v) { attrs[k] = String(v); },
+      removeAttribute(k) { delete attrs[k]; }
+    };
+  }
+
+  const inlineEl = makeSlot('inline');
+  const bottomEl = makeSlot('bottom');
+  const doc = { querySelectorAll(sel) { return sel === '[data-ad-position]' ? [inlineEl, bottomEl] : []; } };
+  const prevAds = globalThis.adsbygoogle;
+  globalThis.adsbygoogle = [];
+
+  try {
+    // Empty slots stay hidden and never push
+    const emptyCfg = { ...config, adSlots: { top: '', inline: '', bottom: '' } };
+    assert.equal(ads.renderAdSlots(doc, emptyCfg), 0);
+    assert.equal(inlineEl.hidden, true);
+    assert.equal(bottomEl.hidden, true);
+    assert.equal(globalThis.adsbygoogle.length, 0);
+
+    // Configured slots render responsive ins and push once each
+    assert.equal(ads.renderAdSlots(doc, config), 2);
+    assert.equal(inlineEl.hidden, false);
+    assert.equal(bottomEl.hidden, false);
+    assert.match(inlineEl.innerHTML, /data-ad-slot="8140160413"/);
+    assert.match(bottomEl.innerHTML, /data-ad-slot="9261670396"/);
+    assert.equal(globalThis.adsbygoogle.length, 2);
+
+    // Repeated call with same config is idempotent (no duplicate push)
+    assert.equal(ads.renderAdSlots(doc, config), 0);
+    assert.equal(globalThis.adsbygoogle.length, 2);
+
+    // Disabling adsense hides and clears slots
+    assert.equal(ads.renderAdSlots(doc, { ...config, adsenseEnabled: false }), 0);
+    assert.equal(inlineEl.hidden, true);
+    assert.equal(inlineEl.innerHTML, '');
+    assert.equal(bottomEl.hidden, true);
+  } finally {
+    if (prevAds === undefined) delete globalThis.adsbygoogle;
+    else globalThis.adsbygoogle = prevAds;
   }
 });
