@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T08:15:41.574Z",
-  "updatedAtKst": "2026-12-30 17:15 KST",
-  "fetchedAt": "2026-12-30T08:59:08.338Z",
-  "fetchedAtKst": "2026-12-30 17:59 KST",
-  "count": 3847,
+  "updatedAt": "2026-12-30T14:12:06.087Z",
+  "updatedAtKst": "2026-12-30 23:12 KST",
+  "fetchedAt": "2026-12-30T20:33:18.791Z",
+  "fetchedAtKst": "2026-12-31 05:33 KST",
+  "count": 3851,
   "carriers": 44,
   "carrierNames": [
     "고고모바일",
@@ -53,14 +53,14 @@
   ],
   "byType": {
     "lifetime": 1050,
-    "flat": 291,
+    "flat": 292,
     "limited": 16,
-    "period": 2205,
+    "period": 2208,
     "nodate": 285
   },
   "checkedAtRange": {
-    "from": "2026-12-30T07:35:38.030Z",
-    "to": "2026-12-30T08:12:44.810Z"
+    "from": "2026-12-30T13:32:05.057Z",
+    "to": "2026-12-30T14:09:06.488Z"
   },
   "columns": [
     "id",
