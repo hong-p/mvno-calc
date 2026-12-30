@@ -23,9 +23,9 @@
     adsenseClient: 'ca-pub-2251786384152348',
     adsenseEnabled: true,
     adSlots: {
-      top: '',
-      inline: '',
-      bottom: ''
+      top: '7018650438',
+      inline: '8140160413',
+      bottom: '9261670396'
     },
 
     /* ── 제휴(CPA) 배너 ─────────────────────────────────────────────

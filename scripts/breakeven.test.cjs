@@ -86,9 +86,23 @@ test('breakeven.html and index.html wire AdSense meta, loader, config and shared
   assert.ok(index.indexOf('<script src="ads.js" defer></script>') < index.indexOf('<script src="app.js" defer></script>'));
   assert.ok(breakeven.includes('<div class="ad-slot" data-ad-position="inline" hidden></div>'));
   assert.ok(breakeven.includes('<div class="ad-slot" data-ad-position="bottom" hidden></div>'));
-  assert.equal(config.adSlots.top, '');
-  assert.equal(config.adSlots.inline, '');
-  assert.equal(config.adSlots.bottom, '');
+  assert.equal(config.adSlots.top, '7018650438');
+  assert.equal(config.adSlots.inline, '8140160413');
+  assert.equal(config.adSlots.bottom, '9261670396');
+  const tabCompareStart = index.indexOf('<section id="tab-compare"');
+  assert.ok(tabCompareStart >= 0, '#tab-compare exists');
+  // Find matching closing </section> for #tab-compare accounting for nested <section> tags
+  let depth = 0;
+  let tabCompareEnd = -1;
+  const tagRe = /<\/?section\b/g;
+  tagRe.lastIndex = tabCompareStart;
+  for (let m; (m = tagRe.exec(index)) !== null;) {
+    depth += m[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) { tabCompareEnd = m.index; break; }
+  }
+  const bottomSlotPos = index.indexOf('<div class="ad-slot" data-ad-position="bottom" hidden></div>');
+  assert.ok(tabCompareEnd > tabCompareStart, '#tab-compare closing tag found');
+  assert.ok(bottomSlotPos > tabCompareEnd, 'index.html bottom ad slot should be outside hidden #tab-compare');
 });
 
 test('ads.js renderAdSlots hides empty slots and renders configured slots once', () => {
@@ -111,30 +125,26 @@ test('ads.js renderAdSlots hides empty slots and renders configured slots once',
 
   try {
     // Empty slots stay hidden and never push
-    assert.equal(ads.renderAdSlots(doc, config), 0);
+    const emptyCfg = { ...config, adSlots: { top: '', inline: '', bottom: '' } };
+    assert.equal(ads.renderAdSlots(doc, emptyCfg), 0);
     assert.equal(inlineEl.hidden, true);
     assert.equal(bottomEl.hidden, true);
     assert.equal(globalThis.adsbygoogle.length, 0);
 
-    // Populated slots render responsive ins and push once each
-    const activeCfg = {
-      adsenseClient: 'ca-pub-2251786384152348',
-      adsenseEnabled: true,
-      adSlots: { inline: '1234567890', bottom: '9876543210' }
-    };
-    assert.equal(ads.renderAdSlots(doc, activeCfg), 2);
+    // Configured slots render responsive ins and push once each
+    assert.equal(ads.renderAdSlots(doc, config), 2);
     assert.equal(inlineEl.hidden, false);
     assert.equal(bottomEl.hidden, false);
-    assert.match(inlineEl.innerHTML, /data-ad-slot="1234567890"/);
-    assert.match(bottomEl.innerHTML, /data-ad-slot="9876543210"/);
+    assert.match(inlineEl.innerHTML, /data-ad-slot="8140160413"/);
+    assert.match(bottomEl.innerHTML, /data-ad-slot="9261670396"/);
     assert.equal(globalThis.adsbygoogle.length, 2);
 
     // Repeated call with same config is idempotent (no duplicate push)
-    assert.equal(ads.renderAdSlots(doc, activeCfg), 0);
+    assert.equal(ads.renderAdSlots(doc, config), 0);
     assert.equal(globalThis.adsbygoogle.length, 2);
 
     // Disabling adsense hides and clears slots
-    assert.equal(ads.renderAdSlots(doc, { ...activeCfg, adsenseEnabled: false }), 0);
+    assert.equal(ads.renderAdSlots(doc, { ...config, adsenseEnabled: false }), 0);
     assert.equal(inlineEl.hidden, true);
     assert.equal(inlineEl.innerHTML, '');
     assert.equal(bottomEl.hidden, true);
