@@ -1376,17 +1376,10 @@
 
   /* ---------- 광고·제휴 배너 ---------- */
   function renderAdSlots() {
-    var cfg = getConfig();
-    var client = String(cfg.adsenseClient || '').trim();
-    qsa('[data-ad-position]').forEach(function (el) {
-      var pos = el.getAttribute('data-ad-position');
-      var slot = cfg.adsenseEnabled && cfg.adSlots ? String(cfg.adSlots[pos] || '').trim() : '';
-      if (!/^\d{6,}$/.test(slot) || !/^ca-pub-\d+$/.test(client)) { el.hidden = true; el.innerHTML = ''; return; }
-      el.hidden = false;
-      el.innerHTML = '<div class="ad-label">광고</div>'
-        + '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(client) + '" data-ad-slot="' + esc(slot) + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
-      try { (root.adsbygoogle = root.adsbygoogle || []).push({}); } catch (e) { /* 광고 스크립트가 막혀도 계산은 계속 */ }
-    });
+    if (root.MVNO_ADS && typeof root.MVNO_ADS.renderAdSlots === 'function') {
+      return root.MVNO_ADS.renderAdSlots(document, getConfig());
+    }
+    return 0;
   }
 
   function renderCpaBanner() {

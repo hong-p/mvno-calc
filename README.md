@@ -15,10 +15,12 @@
 ```
 mvno-calc/
 ├── index.html                      # 메인: 탭1 환승 판독기 + 탭2 기간할인 vs 평생할인 + 정적 SEO 본문/FAQ
+├── breakeven.html                  # 6개월 할인 손익분기점 가상 사례 안내
 ├── about.html                      # 사이트 소개·계산 규칙·CC BY 4.0 출처·면책
 ├── privacy.html                    # 개인정보처리방침(AdSense 쿠키, 로컬 계산)
 ├── style.css                       # 모바일 우선 스타일(다크 모드 대응)
 ├── config.js                       # ★ AdSense 슬롯·CPA 배너·계산 기본값 설정
+├── ads.js                          # 공용 AdSense 슬롯 렌더러 (index.html·breakeven.html)
 ├── app.js                          # 계산 코어 + 화면 코드 (Node 테스트로도 require 가능)
 ├── favicon.svg / og-image.png      # 아이콘, Open Graph 이미지(1200×630)
 ├── sitemap.xml                     # /, /about.html, /privacy.html
@@ -140,7 +142,7 @@ Sitemap: https://hong-p.github.io/mvno-calc/sitemap.xml
 
 ## 7. AdSense 광고 슬롯 연결
 
-AdSense 스크립트 태그(`ca-pub-2251786384152348`)는 세 HTML 파일의 `<head>`에 **이미 비동기(async)** 로 들어 있습니다. 광고를 실제로 띄우려면 광고 단위 ID만 넣으면 됩니다.
+AdSense 스크립트 태그(`ca-pub-2251786384152348`)는 네 HTML 파일(`index.html`, `breakeven.html`, `about.html`, `privacy.html`)의 `<head>`에 **이미 비동기(async)** 로 들어 있습니다. 광고를 실제로 띄우려면 광고 단위 ID만 넣으면 됩니다.
 
 1. [AdSense](https://www.google.com/adsense/) → **광고 → 광고 단위별** → 새 광고 단위 만들기(반응형 디스플레이)
 2. 발급된 숫자 ID를 `config.js` 의 `adSlots` 에 넣습니다. **가짜 ID를 넣지 마세요.** 빈 문자열이면 해당 영역은 숨겨집니다.
@@ -215,7 +217,7 @@ node --test scripts/breakeven.test.cjs
 
 ```bash
 # 문법 검사
-node --check app.js && node --check config.js && node --check scripts/update-plans.mjs
+node --check app.js && node --check ads.js && node --check config.js && node --check scripts/update-plans.mjs
 
 # 계산 코어 스모크 테스트 (Node 20+)
 node -e "
