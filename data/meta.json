@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T08:10:44.108Z",
-  "updatedAtKst": "2027-01-01 17:10 KST",
-  "fetchedAt": "2027-01-01T09:19:30.410Z",
-  "fetchedAtKst": "2027-01-01 18:19 KST",
+  "updatedAt": "2027-01-01T14:09:19.825Z",
+  "updatedAtKst": "2027-01-01 23:09 KST",
+  "fetchedAt": "2027-01-01T21:10:14.631Z",
+  "fetchedAtKst": "2027-01-02 06:10 KST",
   "count": 3779,
   "carriers": 44,
   "carrierNames": [
@@ -59,8 +59,8 @@
     "nodate": 278
   },
   "checkedAtRange": {
-    "from": "2027-01-01T07:32:16.634Z",
-    "to": "2027-01-01T08:08:45.591Z"
+    "from": "2027-01-01T13:30:52.403Z",
+    "to": "2027-01-01T14:07:25.727Z"
   },
   "columns": [
     "id",
